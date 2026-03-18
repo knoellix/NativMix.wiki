@@ -5,12 +5,12 @@ It connects physical Arduino potentiometers via USB directly to the PipeWire/Pul
 
 ## Contents
 
-- [Installation](Installation.md)
-- [Hardware Setup](Hardware-Setup.md)
-- [Features](Features.md)
-- [Virtual Sinks (V-Sinks)](Virtual-Sinks.md)
-- [MIDI Control](MIDI-Control.md)
-- [IPC & CLI Control](IPC-and-CLI.md)
-- [Configuration](Configuration.md)
-- [Permissions](Permissions.md)
-- [Troubleshooting](Troubleshooting.md)
+- [Installation](Installation)
+- [Hardware Setup](Hardware-Setup)
+- [Features](Features)
+- [Virtual Sinks (V-Sinks)](Virtual-Sinks)
+- [MIDI Control](MIDI-Control)
+- [IPC & CLI Control](IPC-and-CLI)
+- [Configuration](Configuration)
+- [Permissions](Permissions)
+- [Troubleshooting](Troubleshooting)

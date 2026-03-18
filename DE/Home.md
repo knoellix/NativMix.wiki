@@ -5,12 +5,12 @@ Er verbindet physische Arduino-Potentiometer über USB mit dem PipeWire/PulseAud
 
 ## Inhaltsverzeichnis
 
-- [Installation](Installation.md)
-- [Hardware-Setup](Hardware-Setup.md)
-- [Funktionen](Funktionen.md)
-- [Virtual Sinks (V-Sinks)](Virtual-Sinks.md)
-- [MIDI-Steuerung](MIDI-Steuerung.md)
-- [IPC & CLI-Steuerung](IPC-und-CLI.md)
-- [Konfiguration](Konfiguration.md)
-- [Berechtigungen](Berechtigungen.md)
-- [Fehlerbehebung](Fehlerbehebung.md)
+- [Installation](Installation)
+- [Hardware-Setup](Hardware-Setup)
+- [Funktionen](Funktionen)
+- [Virtual Sinks (V-Sinks)](Virtual-Sinks)
+- [MIDI-Steuerung](MIDI-Steuerung)
+- [IPC & CLI-Steuerung](IPC-und-CLI)
+- [Konfiguration](Konfiguration)
+- [Berechtigungen](Berechtigungen)
+- [Fehlerbehebung](Fehlerbehebung)
