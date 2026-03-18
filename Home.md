@@ -3,16 +3,16 @@
 NativMix is a modern, hardware-based volume mixer for Linux, built with PyQt6.
 It connects physical Arduino potentiometers via USB directly to the PipeWire/PulseAudio audio stack.
 
-> 🇩🇪 **Deutsche Version:** [[DE-Home|NativMix Wiki (Deutsch)]]
+> 🇩🇪 **Deutsche Version:** [[NativMix Wiki (Deutsch)|DE-Home]]
 
 ## Contents
 
-- [[EN-Installation|Installation]]
-- [[EN-Hardware-Setup|Hardware Setup]]
-- [[EN-Features|Features]]
-- [[EN-Virtual-Sinks|Virtual Sinks (V-Sinks)]]
-- [[EN-MIDI-Control|MIDI Control]]
-- [[EN-IPC-and-CLI|IPC & CLI Control]]
-- [[EN-Configuration|Configuration]]
-- [[EN-Permissions|Permissions]]
-- [[EN-Troubleshooting|Troubleshooting]]
+- [[Installation|EN-Installation]]
+- [[Hardware Setup|EN-Hardware-Setup]]
+- [[Features|EN-Features]]
+- [[Virtual Sinks (V-Sinks)|EN-Virtual-Sinks]]
+- [[MIDI Control|EN-MIDI-Control]]
+- [[IPC & CLI Control|EN-IPC-and-CLI]]
+- [[Configuration|EN-Configuration]]
+- [[Permissions|EN-Permissions]]
+- [[Troubleshooting|EN-Troubleshooting]]
