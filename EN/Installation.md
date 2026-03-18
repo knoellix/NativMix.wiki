@@ -2,16 +2,18 @@
 
 ## Supported Operating Systems
 
+> **Note on "Stable":** Unless otherwise noted, "Stable" means the package installs and no obvious errors appear on first use. Only **Arch Linux / CachyOS** is daily-driven and tested in production.
+
 | OS | Status | Notes |
 | :--- | :---: | :--- |
-| **Arch Linux / CachyOS** | ✅ Stable | AUR package, fully tested |
-| **openSUSE Tumbleweed** | 🧪 Tested | OBS package |
-| **openSUSE Slowroll** | 🧪 Tested | OBS package |
-| **Pop!_OS 24.04 / COSMIC** | 🧪 Tested | OBS (Ubuntu) package, briefly tested |
-| **Ubuntu 25.04 / 25.10** | 🔧 In Progress | OBS package, untested |
-| **Fedora 42 / 43 / Nobara** | 🔧 In Progress | OBS package, fixes in progress |
+| **Arch Linux / CachyOS** | ✅ Stable | AUR package, daily driver |
+| **Ubuntu 25.04 / 25.10** | ✅ Stable | OBS package, tested on Pop!_OS |
+| **Pop!_OS 24.04 / COSMIC** | ✅ Stable | OBS (Ubuntu) package, GUI tested, no log errors |
+| **openSUSE Tumbleweed** | ✅ Stable | OBS package, GUI tested, no log errors |
+| **openSUSE Slowroll** | ❓ Untested | OBS package |
+| **Fedora 42 / 43 / Nobara** | 🔧 In Progress | OBS package, being worked on |
 | **Debian 12 / 13** | 🔧 In Progress | OBS package, untested |
-| **Raspberry Pi OS** | 🔧 In Progress | OBS package, untested |
+| **Raspberry Pi OS** | ❓ Untested | Cannot verify — hardware not available |
 | **Windows** | 📋 Planned | — |
 
 ---
@@ -62,7 +64,7 @@ sudo dnf install nativmix
 
 ---
 
-## Ubuntu 25.10 / 25.04 *(untested)*
+## Ubuntu 25.10 / 25.04
 
 ```bash
 echo 'deb http://download.opensuse.org/repositories/home:/knoelliX/xUbuntu_25.10/ /' | sudo tee /etc/apt/sources.list.d/home:knoelliX.list
