@@ -16,3 +16,4 @@ Er verbindet physische Arduino-Potentiometer über USB mit dem PipeWire/PulseAud
 - [[DE-Konfiguration|Konfiguration]]
 - [[DE-Berechtigungen|Berechtigungen]]
 - [[DE-Fehlerbehebung|Fehlerbehebung]]
+

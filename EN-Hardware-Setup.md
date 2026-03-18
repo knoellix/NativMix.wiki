@@ -23,3 +23,4 @@ NativMix automatically detects `/dev/ttyACM0`, `/dev/ttyUSB0`, or any USB-serial
 ## Permissions
 
 See [Permissions](Permissions.md) if NativMix cannot access the serial port.
+

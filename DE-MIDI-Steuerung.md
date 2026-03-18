@@ -28,3 +28,4 @@ NativMix unterstützt drei Eingabe-Modi, die in den Einstellungen konfigurierbar
 ## Virtueller MIDI-Port
 
 Der integrierte virtuelle Port **„NativMix"** ist immer in ALSA/PipeWire verfügbar. Du kannst beliebige MIDI-Quellen via `pw-link` oder einem Patchbay wie **Helvum** oder **Carla** damit verbinden.
+

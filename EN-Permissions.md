@@ -21,3 +21,4 @@ If the automatic setup fails, add your user to the appropriate groups and restar
 
 > [!IMPORTANT]
 > You must log out and log back in for group changes to take effect.
+

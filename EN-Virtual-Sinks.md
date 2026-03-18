@@ -31,3 +31,4 @@ By creating a Virtual Sink as an intermediary, NativMix decouples the applicatio
 
 > [!TIP]
 > Use the **Panic Button** in settings to immediately evacuate all apps from V-Sinks and destroy them — useful if something gets stuck.
+

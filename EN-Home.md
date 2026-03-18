@@ -16,3 +16,4 @@ It connects physical Arduino potentiometers via USB directly to the PipeWire/Pul
 - [[EN-Configuration|Configuration]]
 - [[EN-Permissions|Permissions]]
 - [[EN-Troubleshooting|Troubleshooting]]
+

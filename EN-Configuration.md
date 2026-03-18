@@ -20,3 +20,4 @@ You can open the log folder directly from the NativMix settings panel via **Open
 ## Debug Logging
 
 Enable verbose `DEBUG`-level logging from the settings panel. Changes take effect immediately without restarting NativMix.
+

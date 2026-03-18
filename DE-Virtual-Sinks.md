@@ -31,3 +31,4 @@ Durch einen Virtual Sink als Zwischenschicht entkoppelt NativMix die App vom phy
 
 > [!TIP]
 > Nutze den **Panic Button** in den Einstellungen, um sofort alle Apps aus V-Sinks zu evakuieren und die Sinks zu entfernen — hilfreich wenn etwas hängt.
+

@@ -28,3 +28,4 @@ NativMix supports three input modes configurable in settings:
 ## Virtual MIDI Port
 
 The built-in virtual port named **"NativMix"** is always available in ALSA/PipeWire. You can connect any MIDI source to it via `pw-link` or a patchbay like **Helvum** or **Carla**.
+

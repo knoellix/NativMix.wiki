@@ -75,3 +75,4 @@ Falls `nativmix.service` unbekannt ist, ist das Paket möglicherweise nicht korr
 ## Logs
 
 Aktiviere **Debug-Logging** im Einstellungspanel und prüfe die Log-Datei unter `~/.cache/nativmix/logs/nativmix.log` für detaillierte Ausgaben.
+

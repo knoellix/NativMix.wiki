@@ -20,3 +20,4 @@ Den Log-Ordner kannst du direkt aus dem NativMix-Einstellungspanel über **Log-O
 ## Debug-Logging
 
 Aktiviere ausführliches `DEBUG`-Level-Logging im Einstellungspanel. Die Änderung wirkt sofort ohne Neustart von NativMix.
+

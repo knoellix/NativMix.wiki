@@ -23,3 +23,4 @@ NativMix erkennt `/dev/ttyACM0`, `/dev/ttyUSB0` oder beliebige USB-Seriel-Gerät
 ## Berechtigungen
 
 Falls NativMix nicht auf den seriellen Port zugreifen kann, siehe [Berechtigungen](Berechtigungen.md).
+

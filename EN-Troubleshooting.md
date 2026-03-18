@@ -75,3 +75,4 @@ If `nativmix.service` is not found, the package may not have been installed corr
 ## Logs
 
 Enable **Debug Logging** in the settings panel and check the log file at `~/.cache/nativmix/logs/nativmix.log` for detailed output.
+

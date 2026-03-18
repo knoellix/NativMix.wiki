@@ -42,3 +42,4 @@ Command: sh -c "/usr/bin/nativmix --toggle-mute 0"
 
 > [!NOTE]
 > A second invocation of NativMix with an IPC command connects to the running instance and exits immediately — no second GUI window is opened.
+

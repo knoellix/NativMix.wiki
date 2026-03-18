@@ -21,3 +21,4 @@ Falls die automatische Konfiguration fehlschlägt, füge deinen Nutzer den entsp
 
 > [!IMPORTANT]
 > Du musst dich einmal ab- und wieder anmelden, damit die Gruppenänderungen wirksam werden.
+

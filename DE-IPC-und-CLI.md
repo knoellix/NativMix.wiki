@@ -42,3 +42,4 @@ Befehl: sh -c "/usr/bin/nativmix --toggle-mute 0"
 
 > [!NOTE]
 > Eine zweite NativMix-Instanz mit einem IPC-Befehl verbindet sich mit der laufenden Instanz und beendet sich sofort — es wird kein zweites GUI-Fenster geöffnet.
+

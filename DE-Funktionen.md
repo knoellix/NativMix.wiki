@@ -61,3 +61,4 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 
 - Linksklick oder Doppelklick zum Ein-/Ausblenden des Hauptfensters.
 - Rechtsklick öffnet das Tray-Menü: **Anzeigen / Ausblenden** — **Einstellungen …** — **NativMix beenden**.
+

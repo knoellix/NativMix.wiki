@@ -61,3 +61,4 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 
 - Left-click or double-click to show/hide the main window.
 - Right-click to open the tray menu: **Show / Hide** — **Settings …** — **Quit NativMix**.
+
