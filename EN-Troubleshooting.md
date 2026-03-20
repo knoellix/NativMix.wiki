@@ -101,8 +101,8 @@ NativMix on Windows is in early alpha. The following differences apply:
 | Feature | Linux | Windows |
 |---|---|---|
 | Audio backend | PipeWire / PulseAudio | WASAPI (pycaw) — implemented, stability testing |
-| Per-app volume control (WASAPI) | Supported | Implemented — long-term stability being evaluated |
-| Hardware device control (Arduino) | Supported | Planned |
+| Per-app volume control via Arduino | Supported | Implemented (early alpha) |
+| Audio device / sink management | Supported | Not planned |
 | Virtual Sinks (V-Sinks) | Supported | Not planned |
 | Virtual MIDI Port | Supported (rtmidi + ALSA) | Not planned (WinMM has no virtual port support) |
 | Autostart | systemd user service | Windows Registry `Run` key |
