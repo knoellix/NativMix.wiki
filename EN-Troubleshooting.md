@@ -72,7 +72,53 @@ If `nativmix.service` is not found, the package may not have been installed corr
 
 ---
 
+## Platform & Desktop Environment Notes
+
+### KDE Plasma (X11)
+
+**Window opens centered instead of at the saved position**
+
+KWin (KDE's window manager) applies its own placement policy ("Centered") on startup, which overrides the position saved by `restoreGeometry()`. NativMix works around this with a short delay after the window is shown. No action required on your part — the window should restore its last position automatically.
+
+> **Note:** On **Wayland** (KDE or GNOME) window positioning is not supported by the protocol. NativMix cannot restore the exact window position there. This is a Wayland limitation, not a bug.
+
+---
+
+### Fedora / Nobara
+
+**Virtual MIDI Port is greyed out in Settings**
+
+Fedora and Nobara use `portmidi` as the default MIDI backend. Virtual MIDI ports require `rtmidi` with ALSA support — `portmidi` does not provide this. NativMix detects the active backend automatically and disables the "NativMix (Virtual Port)" option with a tooltip.
+
+This is a platform limitation. Virtual MIDI Ports are not available on Fedora/Nobara and there is no supported workaround. All physical MIDI controllers work normally.
+
+---
+
+### Windows (Alpha)
+
+NativMix on Windows is in early alpha. The following differences apply:
+
+| Feature | Linux | Windows |
+|---|---|---|
+| Audio backend | PipeWire / PulseAudio | WASAPI (pycaw) — implemented, stability testing |
+| Per-app volume control (WASAPI) | Supported | Implemented — long-term stability being evaluated |
+| Hardware device control (Arduino) | Supported | Planned |
+| Virtual Sinks (V-Sinks) | Supported | Not planned |
+| Virtual MIDI Port | Supported (rtmidi + ALSA) | Not planned (WinMM has no virtual port support) |
+| Autostart | systemd user service | Windows Registry `Run` key |
+| IPC socket | Unix socket (`/tmp/nativmix_ipc_<uid>.sock`) | Named Pipe (`\\.\pipe\nativmix_ipc_<uid>`) |
+| Log file | `~/.cache/nativmix/logs/nativmix.log` | `%LOCALAPPDATA%\nativmix\logs\nativmix.log` |
+| Config file | `~/.config/nativmix/config.json` | `%APPDATA%\nativmix\config.json` |
+
+**NativMix disappears when the window is closed**
+- This is expected — NativMix minimizes to the system tray. Click the tray icon to show the window again. Use "Quit" from the tray icon's right-click menu to exit fully.
+- If no tray icon appears, enable the system tray in your taskbar settings.
+
+---
+
 ## Logs
 
 Enable **Debug Logging** in the settings panel and check the log file at `~/.cache/nativmix/logs/nativmix.log` for detailed output.
+
+On **Windows** the log file is at `%LOCALAPPDATA%\nativmix\logs\nativmix.log`.
 

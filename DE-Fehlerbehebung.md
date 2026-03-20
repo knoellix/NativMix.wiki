@@ -72,7 +72,53 @@ Falls `nativmix.service` unbekannt ist, ist das Paket möglicherweise nicht korr
 
 ---
 
+## Plattform- & Desktop-Besonderheiten
+
+### KDE Plasma (X11)
+
+**Fenster öffnet immer zentriert statt an der gespeicherten Position**
+
+KWin (KDEs Fenstermanager) wendet beim Start eine eigene Placement-Logik ("Centered") an, die die durch `restoreGeometry()` gespeicherte Position überschreibt. NativMix umgeht das mit einer kurzen Verzögerung nach dem Anzeigen des Fensters. Es ist keine Aktion erforderlich — die letzte Position sollte automatisch wiederhergestellt werden.
+
+> **Hinweis:** Unter **Wayland** (KDE oder GNOME) unterstützt das Protokoll keine Fensterpositionierung durch die Anwendung. NativMix kann die genaue Position dort nicht wiederherstellen. Das ist eine Wayland-Einschränkung, kein Fehler.
+
+---
+
+### Fedora / Nobara
+
+**"Virtual MIDI Port" ist in den Einstellungen ausgegraut**
+
+Fedora und Nobara verwenden standardmäßig `portmidi` als MIDI-Backend. Virtuelle MIDI-Ports benötigen `rtmidi` mit ALSA-Unterstützung — `portmidi` bietet das nicht. NativMix erkennt das aktive Backend automatisch und deaktiviert die Option „NativMix (Virtual Port)" mit einem erklärenden Tooltip.
+
+Das ist eine Plattform-Einschränkung. Virtuelle MIDI-Ports sind auf Fedora/Nobara nicht verfügbar und es gibt keinen unterstützten Workaround. Alle physischen MIDI-Controller funktionieren normal.
+
+---
+
+### Windows (Alpha)
+
+NativMix unter Windows befindet sich in einer frühen Alpha-Phase. Folgende Unterschiede gelten:
+
+| Funktion | Linux | Windows |
+|---|---|---|
+| Audio-Backend | PipeWire / PulseAudio | WASAPI (pycaw) — implementiert, Stabilität wird evaluiert |
+| App-Lautstärkeregelung (WASAPI) | Unterstützt | Implementiert — Langzeit-Stabilität wird evaluiert |
+| Gerätesteuerung (Arduino-Hardware) | Unterstützt | Geplant |
+| Virtual Sinks (V-Sinks) | Unterstützt | Nicht geplant |
+| Virtual MIDI Port | Unterstützt (rtmidi + ALSA) | Nicht geplant (WinMM hat keine virtuellen Ports) |
+| Autostart | systemd User-Service | Windows Registry `Run`-Schlüssel |
+| IPC-Socket | Unix Socket (`/tmp/nativmix_ipc_<uid>.sock`) | Named Pipe (`\\.\pipe\nativmix_ipc_<uid>`) |
+| Log-Datei | `~/.cache/nativmix/logs/nativmix.log` | `%LOCALAPPDATA%\nativmix\logs\nativmix.log` |
+| Konfigurationsdatei | `~/.config/nativmix/config.json` | `%APPDATA%\nativmix\config.json` |
+
+**NativMix verschwindet, wenn das Fenster geschlossen wird**
+- Das ist erwartetes Verhalten — NativMix minimiert sich in den System-Tray. Klicke auf das Tray-Icon, um das Fenster wieder anzuzeigen. Über das Rechtsklick-Menü des Tray-Icons kann NativMix vollständig beendet werden.
+- Wenn kein Tray-Icon erscheint, aktiviere den System-Tray in den Taskleisteneinstellungen.
+
+---
+
 ## Logs
 
 Aktiviere **Debug-Logging** im Einstellungspanel und prüfe die Log-Datei unter `~/.cache/nativmix/logs/nativmix.log` für detaillierte Ausgaben.
+
+Unter **Windows** befindet sich die Log-Datei unter `%LOCALAPPDATA%\nativmix\logs\nativmix.log`.
 
