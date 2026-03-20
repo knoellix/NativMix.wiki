@@ -117,6 +117,17 @@ NativMix unter Windows befindet sich in einer frühen Alpha-Phase. Folgende Unte
 
 ---
 
+## Konfiguration
+
+**Einstellungen gehen nach einem Absturz oder Stromausfall verloren**
+
+NativMix speichert die Konfiguration atomar. Wenn die Datei beschädigt ist (z.B. durch einen unvollständigen Schreibvorgang), benennt NativMix sie automatisch in `config.json.bak` um und startet mit Standardwerten. Das Backup befindet sich unter:
+
+- Linux: `~/.config/nativmix/config.json.bak`
+- Windows: `%APPDATA%\nativmix\config.json.bak`
+
+---
+
 ## Logs
 
 Aktiviere **Debug-Logging** im Einstellungspanel und prüfe die Log-Datei unter `~/.cache/nativmix/logs/nativmix.log` für detaillierte Ausgaben.

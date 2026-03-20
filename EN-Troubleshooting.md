@@ -117,6 +117,17 @@ NativMix on Windows is in early alpha. The following differences apply:
 
 ---
 
+## Configuration
+
+**Settings are lost after a crash or power loss**
+
+NativMix saves the configuration atomically. If the file is corrupted (e.g., truncated during a crash), NativMix automatically renames it to `config.json.bak` and starts with defaults. You can find the backup at:
+
+- Linux: `~/.config/nativmix/config.json.bak`
+- Windows: `%APPDATA%\nativmix\config.json.bak`
+
+---
+
 ## Logs
 
 Enable **Debug Logging** in the settings panel and check the log file at `~/.cache/nativmix/logs/nativmix.log` for detailed output.
