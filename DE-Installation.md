@@ -14,7 +14,7 @@
 | **Fedora 42 / 43 / Nobara** | 🔧 In Arbeit | OBS-Paket, wird aktuell bearbeitet |
 | **Debian 12 / 13** | 🔧 In Arbeit | OBS-Paket, nicht getestet |
 | **Raspberry Pi OS** | ❓ Ungetestet | Kann nicht verifiziert werden — Hardware nicht verfügbar |
-| **Windows** | 📋 Geplant | — |
+| **Windows 10 / 11** | 🔧 In Arbeit | Frühe Alpha — Installer verfügbar, wird aktiv entwickelt |
 
 ---
 
@@ -93,6 +93,30 @@ curl -fsSL https://download.opensuse.org/repositories/home:knoelliX/Debian_12/Re
 sudo apt update
 sudo apt install nativmix
 ```
+
+---
+
+## Windows 10 / 11 *(Frühe Alpha)*
+
+> **Hinweis:** Windows-Unterstützung wird aktiv entwickelt. Grundlegende GUI-Funktionen laufen; einige Features sind nicht verfügbar.
+
+**Was funktioniert:**
+- GUI, System-Tray, Einstellungen
+- USB / Arduino-Fader (App-Lautstärkeregelung)
+- MIDI mit physischen Geräten
+- WASAPI-Audio-Backend (implementiert, Langzeit-Stabilität wird evaluiert)
+- Konfiguration wird gespeichert
+
+**Nicht verfügbar auf Windows:**
+- Virtual Sinks (erfordert PipeWire — nur Linux, nicht geplant)
+- Virtueller MIDI-Port (WinMM-Einschränkung — nicht geplant, physisches MIDI-Gerät verwenden)
+- Audio-Geräteverwaltung / Sink-Auswahl (nicht geplant)
+
+**Installation:**
+
+1. `NativMix-<version>-Setup.exe` von [GitHub Releases](https://github.com/knoellix/NativMix/releases) herunterladen
+2. Installer ausführen
+3. NativMix über das Startmenü oder den Desktop-Shortcut starten
 
 ---
 
