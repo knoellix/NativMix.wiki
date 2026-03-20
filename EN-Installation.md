@@ -103,6 +103,7 @@ sudo apt install nativmix
 **What works:**
 - GUI, system tray, settings panel
 - USB / Arduino faders (per-app volume control)
+- System / Master volume control (WASAPI `IAudioEndpointVolume`)
 - MIDI with physical devices
 - WASAPI audio backend (implemented, long-term stability being evaluated)
 - Config persistence

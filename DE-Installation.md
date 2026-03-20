@@ -103,6 +103,7 @@ sudo apt install nativmix
 **Was funktioniert:**
 - GUI, System-Tray, Einstellungen
 - USB / Arduino-Fader (App-Lautstärkeregelung)
+- System- / Master-Lautstärke (WASAPI `IAudioEndpointVolume`)
 - MIDI mit physischen Geräten
 - WASAPI-Audio-Backend (implementiert, Langzeit-Stabilität wird evaluiert)
 - Konfiguration wird gespeichert

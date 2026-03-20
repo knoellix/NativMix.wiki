@@ -102,6 +102,7 @@ NativMix unter Windows befindet sich in einer frühen Alpha-Phase. Folgende Unte
 |---|---|---|
 | Audio-Backend | PipeWire / PulseAudio | WASAPI (pycaw) — implementiert, Stabilität wird evaluiert |
 | App-Lautstärkeregelung via Arduino | Unterstützt | Implementiert (frühe Alpha) |
+| System- / Master-Lautstärke | Unterstützt | Unterstützt (WASAPI) |
 | Kanal auf Hardware-Ausgabegerät gemappt | Unterstützt | Nicht unterstützt |
 | Virtual Sinks (V-Sinks) | Unterstützt | Nicht geplant |
 | Virtual MIDI Port | Unterstützt (rtmidi + ALSA) | Nicht geplant (WinMM hat keine virtuellen Ports) |
