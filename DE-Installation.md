@@ -110,7 +110,7 @@ sudo apt install nativmix
 **Nicht verfügbar auf Windows:**
 - Virtual Sinks (erfordert PipeWire — nur Linux, nicht geplant)
 - Virtueller MIDI-Port (WinMM-Einschränkung — nicht geplant, physisches MIDI-Gerät verwenden)
-- Audio-Geräteverwaltung / Sink-Auswahl (nicht geplant)
+- Kanal auf Hardware-Ausgabegerät gemappt (nicht unterstützt)
 
 **Installation:**
 
