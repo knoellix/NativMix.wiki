@@ -18,6 +18,8 @@
 - **Geräte-Modus** — Steuere die Lautstärke physikalischer Audio-Geräte direkt (Lautsprecher, Kopfhörer, Mikrofone).
 - **App-Pinning** — Apps können einem Kanal zugewiesen werden, auch wenn sie gerade nicht laufen. Im `+ App`-Dialog gibt es dazu den Eintrag „✏ App-Name eingeben…" am Ende der Liste.
 
+> **PipeWire erforderlich für V-Sinks:** Virtuelle Sinks (V-Sinks) benötigen `pw-link` und `pw-dump` aus PipeWire. Auf reinen PulseAudio-Systemen (z.B. Ubuntu 20.04, Debian Bullseye) ist V-Sink-Routing nicht verfügbar. Die normale App-Lautstärkeregelung funktioniert auf jedem PulseAudio/PipeWire-System.
+
 ## Mute-Catch Reflex-System
 
 Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
@@ -29,6 +31,19 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 
 - Identifiziert sandboxed Electron/Chromium-Apps (Discord, Spotify, Chrome) durch Auslesen von `/proc/<PID>/cmdline` und Durchlaufen des Prozessbaums.
 - Handhabt generische Stream-Namen wie „Chromium" oder „WEBRTC Voice Engine" korrekt.
+
+## VU-Meter (Echtzeit-Pegelanzeige)
+
+Jeder Kanal zeigt einen animierten Pegelbalken direkt im Fader-Widget.
+
+- **Visuelle Integration** — Die VU-Animation liegt als transparentes Overlay über dem nativen System-Fader, der dabei sein volles Aussehen (Kvantum, Breeze, Fusion) behält.
+- **Peak-Hold-Marker** — Ein 2-px-Strich zeigt den zuletzt erreichten Spitzenpegel an und fällt danach langsam ab.
+- **Perceptual Scaling** — Die Anzeige nutzt eine Potenz-Kurve (γ = 0,45) statt linearer Skalierung, damit mittlere Pegel gut sichtbar sind.
+- **V-Sink-Kanäle** — Echter Audiopegel vom Monitor-Source des Null-Sinks via `pulsectl.get_peak_sample()`. Die Messung läuft in einem isolierten Subprocess — stürzt PipeWires libpulse ab, bleibt die Haupt-App unberührt; nach 3 Abstürzen wechselt der Kanal automatisch auf den Proxy-Modus.
+- **App-Kanäle (ohne V-Sink)** — Zeigt den konfigurierten Fader-Pegel als Näherungswert (kein echter Audiopegel, da die per-Stream-Messung in PipeWire derzeit einen Crash auslöst).
+- **Aktivieren / Deaktivieren** — Einstellungen → **VU Meter (experimental)** Checkbox. Bei deaktiviertem VU-Meter werden alle Balken sofort auf 0 gesetzt und der Mess-Thread gestoppt.
+
+> **Bekannte Einschränkung:** App-Kanäle ohne V-Sink zeigen den Fader-Pegel, nicht den tatsächlichen Audiosignalpegel — siehe [Bekannte Fehler](#bekannte-fehler) weiter unten in der Fehlerbehebung.
 
 ## Natives System-Theming
 
@@ -47,7 +62,10 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 | Don't hide | Beim Schließen (X) wird das Fenster nur in den System-Tray minimiert. |
 | Autostart | Aktivieren/Deaktivieren. Nutzt `systemd --user` (bevorzugt, wenn `nativmix.service` vorhanden) oder XDG `~/.config/autostart/` als Fallback. Der Button zeigt „(systemd)" wenn der Systemd-Modus aktiv ist. |
 | Transparenz | Fenstertransparenz ein-/ausschalten. |
+| Invert-Option anzeigen | Zeigt oder verbirgt die „Invertieren"-Checkbox pro Kanal im Hauptmixer. |
+| VU Meter (experimental) | Aktiviert/deaktiviert die Echtzeit-Pegelbalken an jedem Fader. |
 | Panic Button | Ein-Klick-Reset — evakuiert alle Apps aus V-Sinks, entfernt Sinks, setzt Routing zurück. |
+| MIDI Panic | Ein-Klick-Reset für das MIDI-Subsystem — startet den MIDI-Thread neu und bereinigt virtuelle Ports. |
 | Debug-Logging | Aktiviert ausführliches `DEBUG`-Level-Logging (wirkt sofort). |
 | Log-Ordner öffnen | Öffnet das Log-Verzeichnis im System-Dateimanager. |
 

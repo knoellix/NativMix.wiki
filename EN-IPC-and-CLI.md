@@ -6,6 +6,7 @@ NativMix features a built-in IPC (Inter-Process Communication) server listening 
 
 | Command | Description |
 | :--- | :--- |
+| `--hidden` | Start minimized to tray (no window shown). |
 | `--toggle-mute <INDEX>` | Toggles mute for channel `INDEX` (0-indexed). |
 | `--list-sinks` | Returns a list of all active Virtual Sinks and their indices. |
 | `--list-apps` | Returns a list of all detected audio applications. |

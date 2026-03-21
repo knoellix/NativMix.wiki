@@ -74,16 +74,6 @@ If `nativmix.service` is not found, the package may not have been installed corr
 
 ## Platform & Desktop Environment Notes
 
-### KDE Plasma (X11)
-
-**Window opens centered instead of at the saved position**
-
-KWin (KDE's window manager) applies its own placement policy ("Centered") on startup, which overrides the position saved by `restoreGeometry()`. NativMix works around this with a short delay after the window is shown. No action required on your part — the window should restore its last position automatically.
-
-> **Note:** On **Wayland** (KDE or GNOME) window positioning is not supported by the protocol. NativMix cannot restore the exact window position there. This is a Wayland limitation, not a bug.
-
----
-
 ### Fedora / Nobara
 
 **Virtual MIDI Port is greyed out in Settings**
@@ -114,6 +104,20 @@ NativMix on Windows is in early alpha. The following differences apply:
 **NativMix disappears when the window is closed**
 - This is expected — NativMix minimizes to the system tray. Click the tray icon to show the window again. Use "Quit" from the tray icon's right-click menu to exit fully.
 - If no tray icon appears, enable the system tray in your taskbar settings.
+
+---
+
+## Known Bugs
+
+### Faders lose their accent color on focus loss
+
+**Symptom:** The fader sliders switch from the system accent color to a desaturated/grey appearance whenever another window takes focus.
+
+**Cause:** Some Qt styles — most notably **Kvantum** and **Breeze** — intentionally render slider grooves in a dimmed state when the parent window is not the active window. This behavior is hardcoded in the C++ rendering layer of these styles and cannot be reliably overridden from Python/PyQt6 without destabilizing the application.
+
+**Impact:** Cosmetic only — all faders work normally. Volume, routing, and the VU meter are unaffected.
+
+**Workaround:** None currently known. A possible mitigation on KDE: go to *System Settings → Appearance → Colors → Options* and disable "Apply inactive window effects" — this helps with some Kvantum themes.
 
 ---
 

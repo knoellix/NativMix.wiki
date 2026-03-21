@@ -6,6 +6,7 @@ NativMix verfügt über einen integrierten IPC-Server (Inter-Process Communicati
 
 | Befehl | Beschreibung |
 | :--- | :--- |
+| `--hidden` | Startet minimiert im System-Tray (ohne Fenster). |
 | `--toggle-mute <INDEX>` | Schaltet Mute für Kanal `INDEX` um (0-basiert). |
 | `--list-sinks` | Zeigt alle aktiven Virtual Sinks und deren Indizes an. |
 | `--list-apps` | Zeigt alle erkannten Audio-Anwendungen an. |

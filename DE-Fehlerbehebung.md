@@ -74,16 +74,6 @@ Falls `nativmix.service` unbekannt ist, ist das Paket möglicherweise nicht korr
 
 ## Plattform- & Desktop-Besonderheiten
 
-### KDE Plasma (X11)
-
-**Fenster öffnet immer zentriert statt an der gespeicherten Position**
-
-KWin (KDEs Fenstermanager) wendet beim Start eine eigene Placement-Logik ("Centered") an, die die durch `restoreGeometry()` gespeicherte Position überschreibt. NativMix umgeht das mit einer kurzen Verzögerung nach dem Anzeigen des Fensters. Es ist keine Aktion erforderlich — die letzte Position sollte automatisch wiederhergestellt werden.
-
-> **Hinweis:** Unter **Wayland** (KDE oder GNOME) unterstützt das Protokoll keine Fensterpositionierung durch die Anwendung. NativMix kann die genaue Position dort nicht wiederherstellen. Das ist eine Wayland-Einschränkung, kein Fehler.
-
----
-
 ### Fedora / Nobara
 
 **"Virtual MIDI Port" ist in den Einstellungen ausgegraut**
@@ -114,6 +104,20 @@ NativMix unter Windows befindet sich in einer frühen Alpha-Phase. Folgende Unte
 **NativMix verschwindet, wenn das Fenster geschlossen wird**
 - Das ist erwartetes Verhalten — NativMix minimiert sich in den System-Tray. Klicke auf das Tray-Icon, um das Fenster wieder anzuzeigen. Über das Rechtsklick-Menü des Tray-Icons kann NativMix vollständig beendet werden.
 - Wenn kein Tray-Icon erscheint, aktiviere den System-Tray in den Taskleisteneinstellungen.
+
+---
+
+## Bekannte Fehler
+
+### Fader verlieren ihre Akzentfarbe bei Fokusverlust
+
+**Symptom:** Die Fader-Slider wechseln von der System-Akzentfarbe zu einer ausgegrauten Darstellung, sobald ein anderes Fenster den Fokus erhält.
+
+**Ursache:** Einige Qt-Styles (insbesondere **Kvantum** und **Breeze**) rendern Slider-Grooves im inaktiven Zustand absichtlich abgeblendet, sobald das übergeordnete Fenster nicht mehr das aktive Fenster ist. Dieses Verhalten ist tief im C++-Rendering der jeweiligen Styles verankert und lässt sich aus Python/PyQt6 heraus nicht zuverlässig überschreiben.
+
+**Auswirkung:** Rein kosmetisch — alle Fader funktionieren normal. Lautstärke, Routing und VU-Meter sind nicht betroffen.
+
+**Workaround:** Keiner bekannt. Als mögliche Abschwächung kann in den KDE-Systemeinstellungen unter *Erscheinungsbild → Farben → Optionen* „Inaktive Farben anwenden" deaktiviert werden — das hilft in einigen Kvantum-Themes.
 
 ---
 
