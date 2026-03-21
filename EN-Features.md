@@ -34,18 +34,7 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 
 ## VU Meter (Real-Time Level Display)
 
-> ⚠️ **Platform status:** The VU meter has been tested and confirmed stable on **CachyOS** only. On other distributions (openSUSE, Debian/Ubuntu, Pop!_OS, etc.) it may behave inconsistently, cause crashes, or increase memory usage. **Please disable the VU meter on those systems for now** (Settings → VU Meter (experimental) → uncheck). Feedback and reports from other distros are very welcome — feel free to open an issue in the [Issue Tracker](https://github.com/knoelliX/NativMix/issues).
-
-Each channel shows an animated level bar integrated directly into the fader widget.
-
-- **Visual Integration** — The VU animation is a transparent overlay on top of the native system fader, which retains its full appearance (Kvantum, Breeze, Fusion).
-- **Peak-Hold Marker** — A 2 px line shows the most recent peak level and slowly falls back down.
-- **Perceptual Scaling** — Uses a power curve (γ = 0.45) instead of linear mapping so mid-level signals are clearly visible on the bar.
-- **V-Sink Channels** — Real audio peak from the null-sink's monitor source via `pulsectl.get_peak_sample()`. Measurement runs in an isolated subprocess — if PipeWire's libpulse crashes, the main app is unaffected. After 3 consecutive crashes the channel falls back to proxy mode automatically.
-- **App Channels (no V-Sink)** — Shows the configured fader volume as an approximation. Per-stream peak detection triggers a known PipeWire crash and is therefore not used.
-- **Enable / Disable** — Settings → **VU Meter (experimental)** checkbox. When disabled, all bars reset to 0 and the measurement thread stops.
-
-> **Known limitation:** App channels without V-Sink show the fader position as the level indicator, not the actual audio signal — see [Known Bugs](#known-bugs) in the Troubleshooting page.
+> 🚧 **In development** — The VU meter is not included in v1.0.7. It will be available in a future release.
 
 ## Native System Theming
 
@@ -65,7 +54,7 @@ Each channel shows an animated level bar integrated directly into the fader widg
 | Autostart | Toggle autostart on boot. Uses `systemd --user` (preferred, when `nativmix.service` is available) or XDG `~/.config/autostart/` as a fallback. The button shows "(systemd)" when running in systemd mode. |
 | Transparency | Toggle window translucency. |
 | Show Invert Option | Show or hide the „Invert" checkbox per channel in the main mixer. |
-| VU Meter (experimental) | Enable/disable the real-time level bars on each fader. |
+| VU Meter (experimental) | Not available in v1.0.7 — in development. |
 | Panic Button | One-click reset — evacuates all apps from V-Sinks, destroys sinks, resets routing. |
 | MIDI Panic | One-click reset for the MIDI subsystem — restarts the MIDI thread and cleans up virtual ports. |
 | Debug Logging | Enable verbose `DEBUG`-level logging (takes effect immediately). |

@@ -34,18 +34,7 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 
 ## VU-Meter (Echtzeit-Pegelanzeige)
 
-> ⚠️ **Plattform-Status:** Das VU-Meter ist aktuell nur auf **CachyOS** stabil getestet. Auf anderen Distributionen (openSUSE, Debian/Ubuntu, Pop!_OS usw.) kann es zu abweichendem Verhalten, Abstürzen oder erhöhtem Speicherverbrauch kommen. **Bitte deaktiviere das VU-Meter auf diesen Systemen vorerst** (Einstellungen → VU Meter (experimental) → Checkbox ausschalten). Feedback und Erfahrungsberichte aus anderen Distros sind sehr willkommen — melde dich gerne im [Issue Tracker](https://github.com/knoelliX/NativMix/issues).
-
-Jeder Kanal zeigt einen animierten Pegelbalken direkt im Fader-Widget.
-
-- **Visuelle Integration** — Die VU-Animation liegt als transparentes Overlay über dem nativen System-Fader, der dabei sein volles Aussehen (Kvantum, Breeze, Fusion) behält.
-- **Peak-Hold-Marker** — Ein 2-px-Strich zeigt den zuletzt erreichten Spitzenpegel an und fällt danach langsam ab.
-- **Perceptual Scaling** — Die Anzeige nutzt eine Potenz-Kurve (γ = 0,45) statt linearer Skalierung, damit mittlere Pegel gut sichtbar sind.
-- **V-Sink-Kanäle** — Echter Audiopegel vom Monitor-Source des Null-Sinks via `pulsectl.get_peak_sample()`. Die Messung läuft in einem isolierten Subprocess — stürzt PipeWires libpulse ab, bleibt die Haupt-App unberührt; nach 3 Abstürzen wechselt der Kanal automatisch auf den Proxy-Modus.
-- **App-Kanäle (ohne V-Sink)** — Zeigt den konfigurierten Fader-Pegel als Näherungswert (kein echter Audiopegel, da die per-Stream-Messung in PipeWire derzeit einen Crash auslöst).
-- **Aktivieren / Deaktivieren** — Einstellungen → **VU Meter (experimental)** Checkbox. Bei deaktiviertem VU-Meter werden alle Balken sofort auf 0 gesetzt und der Mess-Thread gestoppt.
-
-> **Bekannte Einschränkung:** App-Kanäle ohne V-Sink zeigen den Fader-Pegel, nicht den tatsächlichen Audiosignalpegel — siehe [Bekannte Fehler](#bekannte-fehler) weiter unten in der Fehlerbehebung.
+> 🚧 **In Entwicklung** — Das VU-Meter ist in v1.0.7 nicht enthalten und wird in einer zukünftigen Version erscheinen.
 
 ## Natives System-Theming
 
@@ -65,7 +54,7 @@ Jeder Kanal zeigt einen animierten Pegelbalken direkt im Fader-Widget.
 | Autostart | Aktivieren/Deaktivieren. Nutzt `systemd --user` (bevorzugt, wenn `nativmix.service` vorhanden) oder XDG `~/.config/autostart/` als Fallback. Der Button zeigt „(systemd)" wenn der Systemd-Modus aktiv ist. |
 | Transparenz | Fenstertransparenz ein-/ausschalten. |
 | Invert-Option anzeigen | Zeigt oder verbirgt die „Invertieren"-Checkbox pro Kanal im Hauptmixer. |
-| VU Meter (experimental) | Aktiviert/deaktiviert die Echtzeit-Pegelbalken an jedem Fader. |
+| VU Meter (experimental) | Nicht in v1.0.7 enthalten — in Entwicklung. |
 | Panic Button | Ein-Klick-Reset — evakuiert alle Apps aus V-Sinks, entfernt Sinks, setzt Routing zurück. |
 | MIDI Panic | Ein-Klick-Reset für das MIDI-Subsystem — startet den MIDI-Thread neu und bereinigt virtuelle Ports. |
 | Debug-Logging | Aktiviert ausführliches `DEBUG`-Level-Logging (wirkt sofort). |
