@@ -34,6 +34,8 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 
 ## VU-Meter (Echtzeit-Pegelanzeige)
 
+> ⚠️ **Plattform-Status:** Das VU-Meter ist aktuell nur auf **CachyOS** stabil getestet. Auf anderen Distributionen (openSUSE, Debian/Ubuntu, Pop!_OS usw.) kann es zu abweichendem Verhalten, Abstürzen oder erhöhtem Speicherverbrauch kommen. **Bitte deaktiviere das VU-Meter auf diesen Systemen vorerst** (Einstellungen → VU Meter (experimental) → Checkbox ausschalten). Feedback und Erfahrungsberichte aus anderen Distros sind sehr willkommen — melde dich gerne im [Issue Tracker](https://github.com/knoelliX/NativMix/issues).
+
 Jeder Kanal zeigt einen animierten Pegelbalken direkt im Fader-Widget.
 
 - **Visuelle Integration** — Die VU-Animation liegt als transparentes Overlay über dem nativen System-Fader, der dabei sein volles Aussehen (Kvantum, Breeze, Fusion) behält.

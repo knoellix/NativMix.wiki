@@ -34,6 +34,8 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 
 ## VU Meter (Real-Time Level Display)
 
+> ⚠️ **Platform status:** The VU meter has been tested and confirmed stable on **CachyOS** only. On other distributions (openSUSE, Debian/Ubuntu, Pop!_OS, etc.) it may behave inconsistently, cause crashes, or increase memory usage. **Please disable the VU meter on those systems for now** (Settings → VU Meter (experimental) → uncheck). Feedback and reports from other distros are very welcome — feel free to open an issue in the [Issue Tracker](https://github.com/knoelliX/NativMix/issues).
+
 Each channel shows an animated level bar integrated directly into the fader widget.
 
 - **Visual Integration** — The VU animation is a transparent overlay on top of the native system fader, which retains its full appearance (Kvantum, Breeze, Fusion).

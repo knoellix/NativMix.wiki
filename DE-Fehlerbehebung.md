@@ -132,6 +132,22 @@ NativMix speichert die Konfiguration atomar. Wenn die Datei beschädigt ist (z.B
 
 ---
 
+## VU-Meter
+
+**VU-Meter verhält sich instabil, verursacht Abstürze oder hohen Speicherverbrauch**
+
+Das VU-Meter ist ein experimentelles Feature, das aktuell nur auf **CachyOS** zuverlässig getestet wurde. Auf anderen Distributionen kann es zu folgenden Problemen kommen:
+
+- Sporadische Abstürze des Peak-Worker-Subprozesses (NativMix selbst bleibt stabil und wechselt nach 3 Abstürzen automatisch in den Proxy-Modus)
+- Erhöhter oder stetig wachsender RAM-Verbrauch
+- Kein Pegelausschlag trotz aktiver Audioausgabe
+
+**Sofortlösung:** Deaktiviere das VU-Meter unter Einstellungen → **VU Meter (experimental)** → Checkbox deaktivieren.
+
+**Feedback erwünscht:** Falls du das VU-Meter auf einer anderen Distribution ausprobiert hast — ob es funktioniert oder nicht — melde dich gerne im [Issue Tracker](https://github.com/knoelliX/NativMix/issues). Hilfreich sind: Distribution, PipeWire-Version (`pw-cli --version`) und ob V-Sinks aktiv waren.
+
+---
+
 ## Logs
 
 Aktiviere **Debug-Logging** im Einstellungspanel und prüfe die Log-Datei unter `~/.cache/nativmix/logs/nativmix.log` für detaillierte Ausgaben.

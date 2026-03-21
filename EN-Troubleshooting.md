@@ -132,6 +132,22 @@ NativMix saves the configuration atomically. If the file is corrupted (e.g., tru
 
 ---
 
+## VU Meter
+
+**VU meter is unstable, causes crashes, or high memory usage**
+
+The VU meter is an experimental feature currently confirmed stable on **CachyOS** only. On other distributions the following issues may occur:
+
+- Sporadic crashes of the peak-worker subprocess (NativMix itself stays stable and falls back to proxy mode after 3 crashes automatically)
+- Elevated or steadily growing RAM usage
+- No level movement despite active audio output
+
+**Quick fix:** Disable the VU meter under Settings → **VU Meter (experimental)** → uncheck the checkbox.
+
+**Feedback welcome:** If you have tried the VU meter on another distribution — whether it works or not — please open a report in the [Issue Tracker](https://github.com/knoelliX/NativMix/issues). Useful info: distribution, PipeWire version (`pw-cli --version`), and whether V-Sinks were active.
+
+---
+
 ## Logs
 
 Enable **Debug Logging** in the settings panel and check the log file at `~/.cache/nativmix/logs/nativmix.log` for detailed output.
