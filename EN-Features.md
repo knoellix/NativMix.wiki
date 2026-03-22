@@ -15,10 +15,11 @@
 - **Multi-App Grouping** — Assign multiple applications to a single slider.
 - **System Master** — One channel can control the system master volume and mute state of the default output device.
 - **Other Apps** — Assign a channel to control all unmapped audio streams as a group.
-- **Hardware Mode** — Directly control the volume of physical audio devices (speakers, headphones, or microphones).
+- **Hardware Mode** — Directly control the volume of physical audio devices (speakers, headphones, or microphones). *(Linux only)*
 - **App Pinning** — Apps can be assigned to a channel even when they are not currently running. Use the „✏ Enter App Name…" entry at the bottom of the `+ App` picker.
+- **Virtual Sinks (V-Sinks)** — Routes an app through a dedicated PipeWire null-sink so the hardware fader controls the sink volume, not the app directly. Prevents seek-related volume spikes. *(Linux / PipeWire only)*
 
-> **PipeWire required for V-Sinks:** Virtual Sinks (V-Sinks) require `pw-link` and `pw-dump` from PipeWire. On PulseAudio-only systems (e.g. Ubuntu 20.04, Debian Bullseye), V-Sink routing is unavailable. Basic per-app volume control works on any PulseAudio/PipeWire system.
+> **PipeWire required for V-Sinks:** Virtual Sinks require `pw-link` and `pw-dump` from PipeWire. Not available on PulseAudio-only systems or Windows.
 
 ## Mute-Catch Reflex System
 
@@ -34,7 +35,7 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 
 ## VU Meter (Real-Time Level Display)
 
-> 🚧 **In development** — The VU meter is not included in v1.0.7. It will be available in a future release.
+> 🚧 **Experimental** — The VU meter is not included in the current release and is still being worked on. No release date planned.
 
 ## Native System Theming
 
@@ -54,10 +55,10 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 | Autostart | Toggle autostart on boot. Uses `systemd --user` (preferred, when `nativmix.service` is available) or XDG `~/.config/autostart/` as a fallback. The button shows "(systemd)" when running in systemd mode. |
 | Transparency | Toggle window translucency. |
 | Show Invert Option | Show or hide the „Invert" checkbox per channel in the main mixer. |
-| VU Meter (experimental) | Not available in v1.0.7 — in development. |
+| VU Meter (experimental) | Not available in the current release — experimental, no release date planned. |
 | Panic Button | One-click reset — evacuates all apps from V-Sinks, destroys sinks, resets routing. |
 | MIDI Panic | One-click reset for the MIDI subsystem — restarts the MIDI thread and cleans up virtual ports. |
-| Debug Logging | Enable verbose `DEBUG`-level logging (takes effect immediately). |
+| Debug Logging | Enable verbose `DEBUG`-level logging (takes effect immediately). Not intended for normal use — generates significant log output. |
 | Open Log Folder | Opens the log directory in the system file manager. |
 
 ## Channel Management

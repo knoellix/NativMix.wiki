@@ -15,10 +15,11 @@
 - **Multi-App-Gruppierung** — Weise mehrere Anwendungen einem einzigen Regler zu.
 - **System Master** — Ein Kanal kann die Master-Lautstärke und den Mute-Status des Standard-Ausgabegeräts steuern.
 - **Alle anderen Apps** — Ein Kanal steuert alle nicht explizit zugewiesenen Audiostreams als Gruppe.
-- **Geräte-Modus** — Steuere die Lautstärke physikalischer Audio-Geräte direkt (Lautsprecher, Kopfhörer, Mikrofone).
+- **Geräte-Modus** — Steuere die Lautstärke physikalischer Audio-Geräte direkt (Lautsprecher, Kopfhörer, Mikrofone). *(nur Linux)*
 - **App-Pinning** — Apps können einem Kanal zugewiesen werden, auch wenn sie gerade nicht laufen. Im `+ App`-Dialog gibt es dazu den Eintrag „✏ App-Name eingeben…" am Ende der Liste.
+- **Virtuelle Sinks (V-Sinks)** — Leitet eine App durch einen dedizierten PipeWire Null-Sink, sodass der Hardware-Regler die Sink-Lautstärke steuert, nicht direkt die App. Verhindert Lautstärke-Knalls bei Seek-Operationen. *(nur Linux / PipeWire)*
 
-> **PipeWire erforderlich für V-Sinks:** Virtuelle Sinks (V-Sinks) benötigen `pw-link` und `pw-dump` aus PipeWire. Auf reinen PulseAudio-Systemen (z.B. Ubuntu 20.04, Debian Bullseye) ist V-Sink-Routing nicht verfügbar. Die normale App-Lautstärkeregelung funktioniert auf jedem PulseAudio/PipeWire-System.
+> **PipeWire erforderlich für V-Sinks:** Virtuelle Sinks benötigen `pw-link` und `pw-dump` aus PipeWire. Nicht verfügbar auf reinen PulseAudio-Systemen oder Windows.
 
 ## Mute-Catch Reflex-System
 
@@ -34,7 +35,7 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 
 ## VU-Meter (Echtzeit-Pegelanzeige)
 
-> 🚧 **In Entwicklung** — Das VU-Meter ist in v1.0.7 nicht enthalten und wird in einer zukünftigen Version erscheinen.
+> 🚧 **Experimentell** — Das VU-Meter ist im aktuellen Release nicht enthalten und wird noch aktiv erforscht. Kein geplantes Veröffentlichungsdatum.
 
 ## Natives System-Theming
 
@@ -54,10 +55,10 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 | Autostart | Aktivieren/Deaktivieren. Nutzt `systemd --user` (bevorzugt, wenn `nativmix.service` vorhanden) oder XDG `~/.config/autostart/` als Fallback. Der Button zeigt „(systemd)" wenn der Systemd-Modus aktiv ist. |
 | Transparenz | Fenstertransparenz ein-/ausschalten. |
 | Invert-Option anzeigen | Zeigt oder verbirgt die „Invertieren"-Checkbox pro Kanal im Hauptmixer. |
-| VU Meter (experimental) | Nicht in v1.0.7 enthalten — in Entwicklung. |
+| VU Meter (experimental) | Im aktuellen Release nicht enthalten — experimentell, kein geplantes Veröffentlichungsdatum. |
 | Panic Button | Ein-Klick-Reset — evakuiert alle Apps aus V-Sinks, entfernt Sinks, setzt Routing zurück. |
 | MIDI Panic | Ein-Klick-Reset für das MIDI-Subsystem — startet den MIDI-Thread neu und bereinigt virtuelle Ports. |
-| Debug-Logging | Aktiviert ausführliches `DEBUG`-Level-Logging (wirkt sofort). |
+| Debug-Logging | Aktiviert ausführliches `DEBUG`-Level-Logging (wirkt sofort). Nicht für den normalen Betrieb gedacht — erzeugt erhebliche Log-Ausgaben. |
 | Log-Ordner öffnen | Öffnet das Log-Verzeichnis im System-Dateimanager. |
 
 ## Kanalverwaltung

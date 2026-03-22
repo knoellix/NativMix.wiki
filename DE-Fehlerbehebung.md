@@ -134,7 +134,7 @@ NativMix speichert die Konfiguration atomar. Wenn die Datei beschädigt ist (z.B
 
 ## VU-Meter
 
-Das VU-Meter ist aktuell in der Entwicklung und in v1.0.7 nicht enthalten. Es wird in einer zukünftigen Version erscheinen.
+Das VU-Meter ist im aktuellen Release nicht enthalten und wird noch aktiv erforscht. Kein geplantes Veröffentlichungsdatum.
 
 ---
 

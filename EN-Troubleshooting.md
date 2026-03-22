@@ -134,7 +134,7 @@ NativMix saves the configuration atomically. If the file is corrupted (e.g., tru
 
 ## VU Meter
 
-The VU meter is currently in development and not included in v1.0.7. It will be available in a future release.
+The VU meter is not included in the current release and is still being actively explored. No release date planned.
 
 ---
 
