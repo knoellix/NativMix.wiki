@@ -2,7 +2,7 @@
 
 ## Automatisch (Empfohlen)
 
-Für **Arch Linux** und **openSUSE** enthalten die Pakete eine eigene udev-Regel (`99-nativmix-arduino.rules`), die dem aktiven Benutzer automatisch Zugriff über das `uaccess`-Tag gewährt.
+Alle offiziellen Pakete (Arch Linux, openSUSE, Fedora, Debian, Ubuntu) enthalten eine eigene udev-Regel (`99-nativmix-arduino.rules`), die dem aktiven Benutzer automatisch Zugriff über das `uaccess`-Tag gewährt.
 
 Regeln nach manueller Installation neu laden:
 ```bash

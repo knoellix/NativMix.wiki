@@ -2,7 +2,7 @@
 
 ## Automatic (Recommended)
 
-For **Arch Linux** and **openSUSE**, the packages include a custom udev rule (`99-nativmix-arduino.rules`) that grants the logged-in user permission via the `uaccess` tag automatically.
+All official packages (Arch Linux, openSUSE, Fedora, Debian, Ubuntu) include a custom udev rule (`99-nativmix-arduino.rules`) that grants the logged-in user permission via the `uaccess` tag automatically.
 
 To reload rules after a manual install:
 ```bash
