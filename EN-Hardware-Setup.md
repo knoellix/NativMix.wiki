@@ -12,9 +12,11 @@ The Arduino sends pipe-separated ADC values (0–1023) as a newline-terminated s
 
 Each value corresponds to one potentiometer / channel.
 
-## Recommended Firmware
+## Firmware
 
-For an enhanced experience and up-to-date Arduino code, we recommend **[deejHotkey](https://github.com/knoellix/deejHotkey)**. This repository provides optimized sketches and modern alternatives to the original deej firmware, specifically tailored for advanced setups.
+Any deej-compatible firmware works — including the original deej firmware or custom sketches, as long as the protocol is correct.
+
+**[deejHotkey](https://github.com/knoellix/deejHotkey)** is an alternative firmware with some extras, such as a built-in cooldown between value changes. If you are running custom firmware with additional features (switches, LEDs, etc.), feel free to open a feature request in the [Issue Tracker](https://github.com/knoelliX/NativMix/issues).
 
 ## Auto-Detect & Hot-Plug
 

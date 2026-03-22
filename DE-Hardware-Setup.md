@@ -12,9 +12,11 @@ Der Arduino sendet pipe-separierte ADC-Werte (0–1023) als zeilengetrennte Zeic
 
 Jeder Wert entspricht einem Potentiometer / Kanal.
 
-## Empfohlene Firmware
+## Firmware
 
-Für ein optimales Erlebnis und aktuellen Arduino-Code empfehlen wir **[deejHotkey](https://github.com/knoellix/deejHotkey)**. Dieses Repository bietet optimierte Sketches und moderne Alternativen zur ursprünglichen deej-Firmware, speziell angepasst für fortgeschrittene Setups.
+Grundsätzlich funktioniert jede deej-kompatible Firmware — auch die originale deej-Firmware oder eigene Sketches laufen problemlos, solange das Protokoll stimmt.
+
+**[deejHotkey](https://github.com/knoellix/deejHotkey)** ist eine alternative Firmware mit einigen Extras, z.B. einem eingebauten Cooldown zwischen Wertänderungen. Wer bereits eine eigene Firmware mit Zusatzfunktionen (Schalter, LEDs, o.ä.) betreibt, kann gerne ein Feature-Request im [Issue Tracker](https://github.com/knoelliX/NativMix/issues) stellen.
 
 ## Auto-Erkennung & Hot-Plug
 

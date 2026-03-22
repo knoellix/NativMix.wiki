@@ -111,7 +111,7 @@ sudo apt install nativmix
 **Nicht verfügbar auf Windows:**
 - Virtual Sinks (erfordert PipeWire — nur Linux, nicht geplant)
 - Virtueller MIDI-Port (WinMM-Einschränkung — nicht geplant, physisches MIDI-Gerät verwenden)
-- Kanal auf Hardware-Ausgabegerät gemappt (nicht unterstützt)
+- Kanal auf Hardware-Ausgabegerät gemappt (nicht unterstützt) — Ausnahme: „System Master" als App-Name steuert die Windows-Systemlautstärke über WASAPI
 
 **Installation:**
 
