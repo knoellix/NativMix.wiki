@@ -94,8 +94,8 @@ NativMix on Windows is in early alpha. The following differences apply:
 | Per-app volume control via Arduino | Supported | Implemented (early alpha) |
 | System / Master volume control | Supported | Supported (WASAPI) |
 | Channel mapped to a hardware output device | Supported | Not supported |
-| Virtual Sinks (V-Sinks) | Supported | Not planned |
-| Virtual MIDI Port | Supported (rtmidi + ALSA) | Not planned (WinMM has no virtual port support) |
+| Virtual Sinks (V-Sinks) | Supported | Not supported |
+| Virtual MIDI Port | Supported (rtmidi + ALSA) | Not supported (WinMM has no virtual port support) |
 | Autostart | systemd user service | Windows Registry `Run` key |
 | IPC socket | Unix socket (`/tmp/nativmix_ipc_<uid>.sock`) | Named Pipe (`\\.\pipe\nativmix_ipc_<uid>`) |
 | Log file | `~/.cache/nativmix/logs/nativmix.log` | `%LOCALAPPDATA%\nativmix\logs\nativmix.log` |

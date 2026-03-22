@@ -94,8 +94,8 @@ NativMix unter Windows befindet sich in einer frühen Alpha-Phase. Folgende Unte
 | App-Lautstärkeregelung via Arduino | Unterstützt | Implementiert (frühe Alpha) |
 | System- / Master-Lautstärke | Unterstützt | Unterstützt (WASAPI) |
 | Kanal auf Hardware-Ausgabegerät gemappt | Unterstützt | Nicht unterstützt |
-| Virtual Sinks (V-Sinks) | Unterstützt | Nicht geplant |
-| Virtual MIDI Port | Unterstützt (rtmidi + ALSA) | Nicht geplant (WinMM hat keine virtuellen Ports) |
+| Virtual Sinks (V-Sinks) | Unterstützt | Nicht unterstützt |
+| Virtual MIDI Port | Unterstützt (rtmidi + ALSA) | Nicht unterstützt (WinMM hat keine virtuellen Ports) |
 | Autostart | systemd User-Service | Windows Registry `Run`-Schlüssel |
 | IPC-Socket | Unix Socket (`/tmp/nativmix_ipc_<uid>.sock`) | Named Pipe (`\\.\pipe\nativmix_ipc_<uid>`) |
 | Log-Datei | `~/.cache/nativmix/logs/nativmix.log` | `%LOCALAPPDATA%\nativmix\logs\nativmix.log` |
