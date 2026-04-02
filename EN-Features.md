@@ -65,7 +65,17 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 
 - **Channel Renaming** — Double-click a channel label (e.g. "CH 1") to rename it. The name is persisted and restored after a restart.
 - **Channel Count (USB/Arduino)** — The number of channels is determined automatically by the Arduino. If the Arduino sends 5 values, 5 channels appear — no manual configuration needed.
-- **MIDI Channels** — In MIDI mode, channels can be added and removed manually.
+- **MIDI Channels** — In MIDI mode, channels can be added and removed manually via **+ Add MIDI Channel**. Click **✏ Edit MIDI Channel** to reveal per-channel Learn, Mute-CC, and Delete buttons.
+- **MIDI Mute-CC** — Assign a MIDI button or switch to mute-toggle any channel. Only CC value 127 triggers the toggle (button press), so faders assigned to Mute-CC are safe.
+
+## Compact Mode
+
+Click the **Compact** toggle in the main window top bar to collapse the mixer to a fader-only view:
+
+- App lists, channel toggles (Mode, V-Sink, Invert), and MIDI channel buttons are hidden.
+- The window automatically shrinks to fit the visible faders.
+- Fader spacing and channel widths are preserved.
+- The **Compact** and **Don't Close** toggles remain visible in the top bar at all times.
 
 ## Restart & Update Handling
 

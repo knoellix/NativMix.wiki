@@ -65,7 +65,17 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 
 - **Kanal umbenennen** — Doppelklick auf das Kanallabel (z.B. „CH 1") öffnet einen Dialog zum Umbenennen. Der Name wird gespeichert und bleibt nach einem Neustart erhalten.
 - **Kanalanzahl (USB/Arduino)** — Die Anzahl der Kanäle wird automatisch vom Arduino bestimmt. Schickt der Arduino z.B. 5 Werte, erscheinen 5 Kanäle — keine manuelle Konfiguration nötig.
-- **MIDI-Kanäle** — Im MIDI-Modus können Kanäle manuell hinzugefügt und entfernt werden.
+- **MIDI-Kanäle** — Im MIDI-Modus können Kanäle manuell über **+ Add MIDI Channel** hinzugefügt und entfernt werden. Mit **✏ Edit MIDI Channel** werden die kanalspezifischen Learn-, Mute-CC- und Delete-Buttons eingeblendet.
+- **MIDI Mute-CC** — Weise einem MIDI-Taster oder -Schalter die Mute-Toggle-Funktion eines Kanals zu. Nur CC-Wert 127 löst den Toggle aus — Fader auf Mute-CC sind damit sicher.
+
+## Kompaktmodus
+
+Klicke auf den **Compact**-Toggle in der Fenster-Titelleiste, um den Mixer auf eine Fader-only-Ansicht zu reduzieren:
+
+- App-Listen, Kanal-Toggles (Modus, V-Sink, Invertierung) und MIDI-Buttons werden ausgeblendet.
+- Das Fenster schrumpft automatisch auf die Höhe der sichtbaren Fader.
+- Fader-Abstände und Kanalbreiten bleiben erhalten.
+- Die **Compact**- und **Don't Close**-Toggles bleiben jederzeit in der Titelleiste sichtbar.
 
 ## Neustart & Update-Handling
 
