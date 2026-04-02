@@ -67,6 +67,12 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 - **Kanalanzahl (USB/Arduino)** — Die Anzahl der Kanäle wird automatisch vom Arduino bestimmt. Schickt der Arduino z.B. 5 Werte, erscheinen 5 Kanäle — keine manuelle Konfiguration nötig.
 - **MIDI-Kanäle** — Im MIDI-Modus können Kanäle manuell hinzugefügt und entfernt werden.
 
+## Neustart & Update-Handling
+
+- **`nativmix --restart`** — Startet die laufende Instanz per IPC vollständig neu. Alle Threads, Module und der Audio-Zustand werden sauber neu geladen (entspricht einem manuellen Beenden und Neustarten).
+- **Automatischer Neustart nach Update** — NativMix prüft alle 60 Sekunden, ob sich die installierte Paketversion geändert hat. Wird ein Update erkannt (z.B. nach `paru -Su`, `apt upgrade`, `zypper dup`), startet sich der Prozess automatisch neu. Nur bei korrekt installierten Paketen aktiv — im Dev/Editable-Mode wird der Check still übersprungen.
+- **PipeWire-Reconnect + V-Sink-Wiederherstellung** — Wenn PipeWire neu startet (z.B. nach einem Absturz oder `systemctl --user restart pipewire`), verbindet sich NativMix automatisch neu und führt nach 3 Sekunden ein Audio-Audit durch — alle V-Sinks werden neu erstellt und das Routing wird wiederhergestellt, ohne dass ein manueller Neustart nötig ist.
+
 ## Tray-Icon
 
 - Linksklick oder Doppelklick zum Ein-/Ausblenden des Hauptfensters.

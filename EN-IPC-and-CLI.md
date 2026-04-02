@@ -11,6 +11,7 @@ NativMix features a built-in IPC (Inter-Process Communication) server listening 
 | `--list-sinks` | Returns a list of all active Virtual Sinks and their indices. |
 | `--list-apps` | Returns a list of all detected audio applications. |
 | `--show` | Brings the already-running window to the foreground. |
+| `--restart` | Fully restarts the running instance — all threads and modules are reloaded. |
 | *(no arguments)* | Same as `--show`. |
 
 ## Examples
@@ -28,6 +29,11 @@ nativmix --list-sinks
 **List all detected apps:**
 ```bash
 nativmix --list-apps
+```
+
+**Restart the running instance:**
+```bash
+nativmix --restart
 ```
 
 ## Global Hotkeys

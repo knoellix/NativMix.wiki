@@ -11,6 +11,7 @@ NativMix verfügt über einen integrierten IPC-Server (Inter-Process Communicati
 | `--list-sinks` | Zeigt alle aktiven Virtual Sinks und deren Indizes an. |
 | `--list-apps` | Zeigt alle erkannten Audio-Anwendungen an. |
 | `--show` | Bringt das bereits laufende Fenster in den Vordergrund. |
+| `--restart` | Startet die laufende Instanz vollständig neu — alle Threads und Module werden neu geladen. |
 | *(keine Argumente)* | Wie `--show`. |
 
 ## Beispiele
@@ -28,6 +29,11 @@ nativmix --list-sinks
 **Alle erkannten Apps anzeigen:**
 ```bash
 nativmix --list-apps
+```
+
+**Laufende Instanz neu starten:**
+```bash
+nativmix --restart
 ```
 
 ## Globale Hotkeys

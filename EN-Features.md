@@ -67,6 +67,12 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 - **Channel Count (USB/Arduino)** — The number of channels is determined automatically by the Arduino. If the Arduino sends 5 values, 5 channels appear — no manual configuration needed.
 - **MIDI Channels** — In MIDI mode, channels can be added and removed manually.
 
+## Restart & Update Handling
+
+- **`nativmix --restart`** — Fully restarts the running instance via IPC. All threads, modules, and audio state are reloaded cleanly (equivalent to quitting and relaunching). Useful after configuration changes that require a full reload.
+- **Auto-restart after update** — NativMix checks every 60 seconds whether the installed package version has changed. If an update is detected (e.g. after `paru -Su`, `apt upgrade`, `zypper dup`), the process restarts itself automatically. Only active for properly installed packages; silently skipped in dev/editable mode.
+- **PipeWire reconnect + V-Sink recovery** — If PipeWire restarts (e.g. after a crash or `systemctl --user restart pipewire`), NativMix reconnects automatically and re-runs the audio audit after 3 seconds, recreating all V-Sinks and restoring routing without requiring a manual restart.
+
 ## Tray Icon
 
 - Left-click or double-click to show/hide the main window.
