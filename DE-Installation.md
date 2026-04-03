@@ -11,10 +11,17 @@
 | **Pop!_OS 24.04 / COSMIC** | ✅ Stabil | OBS (Ubuntu)-Paket, GUI getestet, keine Log-Fehler |
 | **openSUSE Tumbleweed** | ✅ Stabil | OBS-Paket, GUI getestet, keine Log-Fehler |
 | **openSUSE Slowroll** | ❓ Ungetestet | OBS-Paket |
-| **Fedora 42 / 43 / Nobara** | 🔧 In Arbeit | OBS-Paket, wird aktuell bearbeitet |
-| **Debian 12 / 13** | 🔧 In Arbeit | OBS-Paket, nicht getestet |
+| **Fedora 42 / 43 / Nobara** | ✅ Stabil | OBS-Paket, Grundfunktionen getestet — nutzt portmidi statt rtmidi (kein virtueller MIDI-Port) |
+| **Debian 12 / 13** | ✅ Stabil | OBS-Paket — basierend auf Ubuntu-Kompatibilität |
 | **Raspberry Pi OS** | ❓ Ungetestet | Kann nicht verifiziert werden — Hardware nicht verfügbar |
 | **Windows 10 / 11** | 🔧 In Arbeit | Frühe Alpha — Installer verfügbar, wird aktiv entwickelt |
+
+> **Windows-Tester gesucht!** Das Windows-Backend funktioniert in ersten Tests, hat aber noch kein echtes Alltagsfeedback bekommen.
+> Wer NativMix auf Windows ein paar Tage nutzt — ich freue mich über Rückmeldungen.
+> Bitte einfach ein Issue öffnen: [GitHub Issues](https://github.com/knoellix/NativMix/issues)
+
+> **Fedora & GNOME — Feedback willkommen!** Fedora nutzt portmidi statt rtmidi — virtueller MIDI-Port ist dort nicht verfügbar.
+> Wenn bei dir alles funktioniert (GUI, Fader, MIDI), kurze Rückmeldung wäre super: [GitHub Issues](https://github.com/knoellix/NativMix/issues)
 
 ---
 
@@ -54,6 +61,8 @@ sudo zypper install nativmix
 
 ## Fedora / Nobara
 
+> **Hinweis:** Fedora nutzt `portmidi` statt `rtmidi` — der virtuelle MIDI-Port ist nicht verfügbar. Physische MIDI-Geräte funktionieren normal.
+
 ```bash
 sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:knoelliX/Fedora_43/home:knoelliX.repo
 sudo dnf install nativmix
@@ -80,7 +89,7 @@ sudo apt install nativmix
 
 ---
 
-## Debian 13 / 12 / Raspberry Pi OS *(nicht getestet)*
+## Debian 13 / 12 / Raspberry Pi OS
 
 ```bash
 echo 'deb http://download.opensuse.org/repositories/home:/knoelliX/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/home:knoelliX.list

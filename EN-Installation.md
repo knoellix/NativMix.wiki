@@ -11,10 +11,17 @@
 | **Pop!_OS 24.04 / COSMIC** | ✅ Stable | OBS (Ubuntu) package, GUI tested, no log errors |
 | **openSUSE Tumbleweed** | ✅ Stable | OBS package, GUI tested, no log errors |
 | **openSUSE Slowroll** | ❓ Untested | OBS package |
-| **Fedora 42 / 43 / Nobara** | 🔧 In Progress | OBS package, being worked on |
-| **Debian 12 / 13** | 🔧 In Progress | OBS package, untested |
+| **Fedora 42 / 43 / Nobara** | ✅ Stable | OBS package, core functions tested — uses portmidi instead of rtmidi (no virtual MIDI port) |
+| **Debian 12 / 13** | ✅ Stable | OBS package — based on Ubuntu compatibility |
 | **Raspberry Pi OS** | ❓ Untested | Cannot verify — hardware not available |
 | **Windows 10 / 11** | 🔧 In Progress | Early alpha — installer available, being actively worked on |
+
+> **Windows testers wanted!** The Windows backend works in basic testing but hasn't seen real daily-use feedback yet.
+> If you run NativMix on Windows for more than a day or two, I'd love to hear how it holds up.
+> Please open an issue: [GitHub Issues](https://github.com/knoellix/NativMix/issues)
+
+> **Fedora & GNOME feedback welcome!** Fedora uses portmidi instead of rtmidi — the virtual MIDI port is not available there.
+> If everything works for you (GUI, faders, MIDI), a quick note would be great: [GitHub Issues](https://github.com/knoellix/NativMix/issues)
 
 ---
 
@@ -54,6 +61,8 @@ sudo zypper install nativmix
 
 ## Fedora / Nobara
 
+> **Note:** Fedora uses `portmidi` instead of `rtmidi` — the virtual MIDI port is not available. Physical MIDI devices work normally.
+
 ```bash
 sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:knoelliX/Fedora_43/home:knoelliX.repo
 sudo dnf install nativmix
@@ -80,7 +89,7 @@ sudo apt install nativmix
 
 ---
 
-## Debian 13 / 12 / Raspberry Pi OS *(untested)*
+## Debian 13 / 12 / Raspberry Pi OS
 
 ```bash
 echo 'deb http://download.opensuse.org/repositories/home:/knoelliX/Debian_13/ /' | sudo tee /etc/apt/sources.list.d/home:knoelliX.list
