@@ -86,5 +86,5 @@ Click the **Compact** toggle in the main window top bar to collapse the mixer to
 ## Tray Icon
 
 - Left-click or double-click to show/hide the main window.
-- Right-click to open the tray menu: **Show / Hide** — **Settings …** — **Quit NativMix**.
+- Right-click to open the tray menu: **Show / Hide** — **Settings …** — **Restart NativMix** — **Quit NativMix**.
 

@@ -1,6 +1,6 @@
 # IPC & CLI-Steuerung
 
-NativMix verfügt über einen integrierten IPC-Server (Inter-Process Communication), der auf einem Unix-Socket (`/tmp/nativmix_ipc_<uid>.sock`) lauscht. So kannst du die laufende Instanz über die Kommandozeile steuern — ideal für globale Hotkeys im Desktop-Environment.
+NativMix verfügt über einen integrierten IPC-Server (Inter-Process Communication), der auf einem Unix-Socket (`$XDG_RUNTIME_DIR/nativmix_ipc.sock`) lauscht. So kannst du die laufende Instanz über die Kommandozeile steuern — ideal für globale Hotkeys im Desktop-Environment.
 
 ## Verfügbare Befehle
 

@@ -86,5 +86,5 @@ Klicke auf den **Compact**-Toggle in der Fenster-Titelleiste, um den Mixer auf e
 ## Tray-Icon
 
 - Linksklick oder Doppelklick zum Ein-/Ausblenden des Hauptfensters.
-- Rechtsklick öffnet das Tray-Menü: **Anzeigen / Ausblenden** — **Einstellungen …** — **NativMix beenden**.
+- Rechtsklick öffnet das Tray-Menü: **Anzeigen / Ausblenden** — **Einstellungen …** — **NativMix neu starten** — **NativMix beenden**.
 
