@@ -18,6 +18,26 @@
 - Stelle sicher, dass die App unter `nativmix --list-apps` aufgeführt ist.
 - Einige Electron/Chromium-Apps (Discord, Spotify) erscheinen möglicherweise unter einem anderen Stream-Namen. NativMix löst diese via `/proc` auf, was beim Stream-Start einen Moment dauern kann.
 
+**Spotify (oder eine andere App) erscheint als `audio-src` oder unter einem generischen Namen**
+
+Seit einem neueren Spotify-Update registriert Spotify seinen Audio-Stream ohne Prozess-ID (`pid=0`). NativMix kann den Prozessbaum dadurch nicht mehr zurückverfolgen — das ist eine Plattform-Einschränkung, kein Fehler.
+
+Was `nativmix --list-apps` dann anzeigt:
+```json
+{
+  "app_name": "audio-src",
+  "pid": 0,
+  "binary": "N/A",
+  "anonymous": true
+}
+```
+
+Im Stream-Picker (`+ App`-Schaltfläche) werden anonyme Streams mit `[no process — map by name]` gekennzeichnet.
+
+**Was tun:** Den Stream über seinen angezeigten Namen (z.B. `audio-src`) einem Kanal zuweisen. NativMix steuert ihn dann korrekt. Der Name bleibt über Neustarts stabil, solange die App ihre PipeWire-Registrierung nicht ändert.
+
+> **Hinweis:** Wer Spotify über den AUR als `spotify-bin` installiert hat, profitiert von NativMix 1.0.11 und neuer: Der Binary-Name wird korrekt erkannt und der Stream wird als `"Spotify"` aufgelöst — sofern der Stream eine gültige PID hat.
+
 **Lautstärke-Spikes beim Spulen oder Vor-/Zurückspringen**
 - Aktiviere einen **V-Sink** für diesen Kanal — siehe [Virtual Sinks](Virtual-Sinks.md).
 
@@ -97,7 +117,7 @@ NativMix unter Windows befindet sich in einer frühen Alpha-Phase. Folgende Unte
 | Virtual Sinks (V-Sinks) | Unterstützt | Nicht unterstützt |
 | Virtual MIDI Port | Unterstützt (rtmidi + ALSA) | Nicht unterstützt (WinMM hat keine virtuellen Ports) |
 | Autostart | systemd User-Service | Windows Registry `Run`-Schlüssel |
-| IPC-Socket | Unix Socket (`/tmp/nativmix_ipc_<uid>.sock`) | Named Pipe (`\\.\pipe\nativmix_ipc_<uid>`) |
+| IPC-Socket | Unix Socket (`$XDG_RUNTIME_DIR/nativmix_ipc_<uid>.sock`) | Named Pipe (`\\.\pipe\nativmix_ipc_<uid>`) |
 | Log-Datei | `~/.cache/nativmix/logs/nativmix.log` | `%LOCALAPPDATA%\nativmix\logs\nativmix.log` |
 | Konfigurationsdatei | `~/.config/nativmix/config.json` | `%APPDATA%\nativmix\config.json` |
 
