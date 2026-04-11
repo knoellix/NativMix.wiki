@@ -8,6 +8,8 @@
 | :--- | :---: | :--- |
 | **Arch Linux / CachyOS** | ✅ Stable | AUR package, daily driver |
 | **Ubuntu 25.04 / 25.10** | ✅ Stable | OBS package, tested on Pop!_OS |
+| **Ubuntu 24.04 / 24.10** | ✅ Stable | OBS package |
+| **Linux Mint 22** | ✅ Stable | Uses Ubuntu 24.04 OBS package |
 | **Pop!_OS 24.04 / COSMIC** | ✅ Stable | OBS (Ubuntu) package, GUI tested, no log errors |
 | **openSUSE Tumbleweed** | ✅ Stable | OBS package, GUI tested, no log errors |
 | **openSUSE Slowroll** | ❓ Untested | OBS package |
@@ -35,7 +37,9 @@ yay -S nativmix
 
 ---
 
-## OBS Packages (openSUSE, Fedora, Ubuntu, Debian, Raspberry Pi)
+## OBS Packages (openSUSE, Fedora, Ubuntu, Linux Mint, Debian, Raspberry Pi)
+
+[![OBS Build Status](https://build.opensuse.org/projects/home:knoelliX/packages/nativmix/badge.svg)](https://software.opensuse.org/download.html?project=home%3AknoelliX&package=nativmix)
 
 > **Easy install:** Select your distribution on the OBS download page — install commands are generated automatically:
 >
@@ -89,6 +93,24 @@ sudo apt install nativmix
 
 ---
 
+## Ubuntu 24.10 / 24.04 — and Linux Mint 22
+
+> **Linux Mint 22** is based on Ubuntu 24.04 — use the `xUbuntu_24.04` repository below.
+
+```bash
+echo 'deb http://download.opensuse.org/repositories/home:/knoelliX/xUbuntu_24.10/ /' | sudo tee /etc/apt/sources.list.d/home:knoelliX.list
+curl -fsSL https://download.opensuse.org/repositories/home:knoelliX/xUbuntu_24.10/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_knoelliX.gpg > /dev/null
+sudo apt update
+sudo apt install nativmix
+# or (Ubuntu 24.04 / Linux Mint 22)
+echo 'deb http://download.opensuse.org/repositories/home:/knoelliX/xUbuntu_24.04/ /' | sudo tee /etc/apt/sources.list.d/home:knoelliX.list
+curl -fsSL https://download.opensuse.org/repositories/home:knoelliX/xUbuntu_24.04/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_knoelliX.gpg > /dev/null
+sudo apt update
+sudo apt install nativmix
+```
+
+---
+
 ## Debian 13 / 12 / Raspberry Pi OS
 
 ```bash
@@ -133,6 +155,4 @@ sudo apt install nativmix
 ## Dependencies
 
 `python-pyqt6`, `python-pulsectl`, `python-pyserial`, `python-setproctitle`, `python-mido`, `python-rtmidi`
-
-[![OBS Build Status](https://build.opensuse.org/projects/home:knoelliX/packages/nativmix/badge.svg)](https://software.opensuse.org/download.html?project=home%3AknoelliX&package=nativmix)
 
