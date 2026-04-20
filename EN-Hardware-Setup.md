@@ -32,6 +32,34 @@ Supported values: `9600` · `19200` · `38400` · `57600` · `115200`
 
 NativMix automatically detects `/dev/ttyACM0`, `/dev/ttyUSB0`, or any USB-serial device. If the Arduino is unplugged, NativMix will reconnect automatically as soon as it is plugged back in.
 
+## Multiple USB Devices / Locking to a Specific Port
+
+If you have more than one USB serial device connected (e.g. an Arduino alongside an ESP32 or other serial adapter), NativMix may connect to the wrong one and overwrite your slider-to-app assignments.
+
+**Solution:** Set the exact port in **Settings → USB Port** and disable **Auto-discover Device**.
+
+- The port selector is editable — you can type any path directly, including symlinks (e.g. `/dev/deej`).
+- Once a port is set, uncheck **Auto-discover Device** to prevent NativMix from scanning for other devices on startup.
+- With auto-discovery disabled, NativMix will only connect to the configured port and never overwrite your channel mappings.
+
+You can create a stable symlink via a udev rule so the device always appears at the same path regardless of plug order:
+
+```bash
+# /etc/udev/rules.d/99-nativmix-arduino.rules (adjust idVendor/idProduct for your board)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0043", SYMLINK+="deej"
+```
+
+Then set `/dev/deej` as the port in NativMix settings.
+
+The `auto_search_device` flag is stored in `~/.config/nativmix/config.json`:
+
+```json
+"hardware": {
+    "port": "/dev/deej",
+    "auto_search_device": false
+}
+```
+
 ## Permissions
 
 See [Permissions](Permissions.md) if NativMix cannot access the serial port.

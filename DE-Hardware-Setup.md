@@ -30,7 +30,35 @@ Unterstützte Werte: `9600` · `19200` · `38400` · `57600` · `115200`
 
 ## Auto-Erkennung & Hot-Plug
 
-NativMix erkennt `/dev/ttyACM0`, `/dev/ttyUSB0` oder beliebige USB-Seriel-Geräte automatisch. Wird der Arduino getrennt, verbindet sich NativMix nach dem Wiederanstecken selbstständig neu.
+NativMix erkennt `/dev/ttyACM0`, `/dev/ttyUSB0` oder beliebige USB-Serial-Geräte automatisch. Wird der Arduino getrennt, verbindet sich NativMix nach dem Wiederanstecken selbstständig neu.
+
+## Mehrere USB-Geräte / Fester Port
+
+Sind mehrere USB-Serial-Geräte gleichzeitig angeschlossen (z.B. Arduino + ESP32 oder ein anderer Serial-Adapter), kann NativMix beim Start das falsche Gerät verbinden und dabei die Kanalzuweisungen überschreiben.
+
+**Lösung:** Trage den gewünschten Port unter **Einstellungen → USB-Port** ein und deaktiviere **Automatische Geräteerkennung**.
+
+- Die Port-Auswahl ist editierbar — beliebige Pfade können direkt eingetippt werden, auch Symlinks (z.B. `/dev/deej`).
+- Sobald ein Port gesetzt ist, deaktiviere **Automatische Geräteerkennung**, damit NativMix beim Start nicht nach anderen Geräten sucht.
+- Mit deaktivierter Auto-Erkennung verbindet sich NativMix ausschließlich mit dem konfigurierten Port und überschreibt niemals die App-Zuweisungen.
+
+Über eine udev-Regel lässt sich ein stabiler Symlink erstellen, sodass das Gerät immer unter demselben Pfad erscheint:
+
+```bash
+# /etc/udev/rules.d/99-nativmix-arduino.rules (idVendor/idProduct ans eigene Board anpassen)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0043", SYMLINK+="deej"
+```
+
+Dann `/dev/deej` als Port in den NativMix-Einstellungen eintragen.
+
+Der Wert `auto_search_device` wird in `~/.config/nativmix/config.json` gespeichert:
+
+```json
+"hardware": {
+    "port": "/dev/deej",
+    "auto_search_device": false
+}
+```
 
 ## Berechtigungen
 
