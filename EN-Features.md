@@ -44,7 +44,20 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 - Fader colors use the system highlight/accent color via `QPalette`.
 - Optional translucent window background.
 
+## Profile System
+
+Profiles store per-channel configuration (app assignments, V-Sink settings, inversion flags, fader positions) independently of each other. Profiles are saved as JSON files in `~/.config/nativmix/profiles/`.
+
+- **Switch profiles** via the dropdown in the top bar, `--profile next/prev/name` IPC command, or assignable MIDI CCs.
+- **Rename** a profile by clicking its name in the dropdown — the new name is saved automatically (with a 500 ms debounce).
+- **Add** a new profile with the **+** button next to the dropdown.
+- **Delete** the current profile via the Profile section in the settings panel (disabled when only one profile exists).
+- **Load fader positions on switch** — when enabled (saved per profile), switching to that profile immediately applies the saved fader levels. Hardware input per channel is then suppressed until the first physical movement is detected (fader takeover).
+- **MIDI CC switching** — assign a global Next/Previous CC and/or a per-profile direct CC via the collapsible "Profile Switching (MIDI)" section in the settings panel.
+
 ## Settings Panel
+
+The settings panel uses collapsible sections — click a section title to expand or collapse it.
 
 | Setting | Description |
 | :--- | :--- |
@@ -56,10 +69,9 @@ Prevents 100% volume "audio blasts" when new audio streams start:
 | Transparency | Toggle window translucency. |
 | Show Invert Option | Show or hide the „Invert" checkbox per channel in the main mixer. |
 | VU Meter (experimental) | Not available in the current release — experimental, no release date planned. |
-| Panic Button | One-click reset — evacuates all apps from V-Sinks, destroys sinks, resets routing. |
-| MIDI Panic | One-click reset for the MIDI subsystem — restarts the MIDI thread and cleans up virtual ports. |
-| Debug Logging | Enable verbose `DEBUG`-level logging (takes effect immediately). Not intended for normal use — generates significant log output. |
-| Open Log Folder | Opens the log directory in the system file manager. |
+| **Profile** *(collapsible)* | Load fader positions on switch (per-profile toggle); Delete current profile button. |
+| **Profile Switching (MIDI)** *(collapsible)* | Assign MIDI CCs for Next profile, Previous profile, and a direct CC for the currently active profile. All learnable via Learn buttons. |
+| **Debug Controls** *(collapsible)* | Panic Button (reset audio routing), MIDI Panic (restart MIDI thread), Debug Logging toggle, Open Log Folder. |
 
 ## Channel Management
 

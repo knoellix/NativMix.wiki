@@ -44,7 +44,20 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 - Regler-Farben nutzen die System-Akzentfarbe via `QPalette`.
 - Optionaler halbtransparenter Fensterhintergrund.
 
+## Profil-System
+
+Profile speichern die Kanal-Konfiguration (App-Zuweisungen, V-Sink-Einstellungen, Invertierungsflags, Fader-Positionen) unabhängig voneinander. Profile werden als JSON-Dateien in `~/.config/nativmix/profiles/` gespeichert.
+
+- **Profile wechseln** über das Dropdown in der Titelleiste, den IPC-Befehl `--profile next/prev/name` oder zuweisbare MIDI-CCs.
+- **Umbenennen** per Klick auf den Profilnamen im Dropdown — der neue Name wird automatisch gespeichert (500 ms Debounce).
+- **Hinzufügen** eines neuen Profils über den **+**-Button neben dem Dropdown.
+- **Löschen** des aktuellen Profils über den Profil-Bereich im Einstellungs-Panel (deaktiviert, wenn nur ein Profil vorhanden ist).
+- **Fader-Positionen laden beim Wechsel** — wenn aktiviert (pro Profil gespeichert), werden beim Wechsel zu diesem Profil sofort die gespeicherten Fader-Pegel angewendet. Der Hardware-Input wird dann pro Kanal unterdrückt, bis die erste physische Bewegung erkannt wird (Fader-Takeover).
+- **MIDI-CC-Umschaltung** — globale Nächstes/Vorheriges-CCs und/oder ein direktes CC pro Profil über den ausklappbaren Bereich „Profile Switching (MIDI)" im Einstellungs-Panel zuweisen.
+
 ## Einstellungen
+
+Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereichstitel zum Auf- oder Zuklappen.
 
 | Einstellung | Beschreibung |
 | :--- | :--- |
@@ -56,10 +69,9 @@ Verhindert 100%-Lautstärke-Knalls, wenn neue Audiostreams starten:
 | Transparenz | Fenstertransparenz ein-/ausschalten. |
 | Invert-Option anzeigen | Zeigt oder verbirgt die „Invertieren"-Checkbox pro Kanal im Hauptmixer. |
 | VU Meter (experimental) | Im aktuellen Release nicht enthalten — experimentell, kein geplantes Veröffentlichungsdatum. |
-| Panic Button | Ein-Klick-Reset — evakuiert alle Apps aus V-Sinks, entfernt Sinks, setzt Routing zurück. |
-| MIDI Panic | Ein-Klick-Reset für das MIDI-Subsystem — startet den MIDI-Thread neu und bereinigt virtuelle Ports. |
-| Debug-Logging | Aktiviert ausführliches `DEBUG`-Level-Logging (wirkt sofort). Nicht für den normalen Betrieb gedacht — erzeugt erhebliche Log-Ausgaben. |
-| Log-Ordner öffnen | Öffnet das Log-Verzeichnis im System-Dateimanager. |
+| **Profile** *(ausklappbar)* | Fader-Positionen laden beim Wechsel (pro Profil); Aktuelles Profil löschen. |
+| **Profile Switching (MIDI)** *(ausklappbar)* | MIDI-CCs für Nächstes Profil, Vorheriges Profil und ein direktes CC für das aktive Profil zuweisen. Alle per Learn-Button lernbar. |
+| **Debug Controls** *(ausklappbar)* | Panic Button (Audio-Routing zurücksetzen), MIDI Panic (MIDI-Thread neu starten), Debug-Logging-Toggle, Log-Ordner öffnen. |
 
 ## Kanalverwaltung
 

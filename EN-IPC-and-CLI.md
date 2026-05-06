@@ -8,6 +8,9 @@ NativMix features a built-in IPC (Inter-Process Communication) server listening 
 | :--- | :--- |
 | `--hidden` | Start minimized to tray (no window shown). |
 | `--toggle-mute <INDEX>` | Toggles mute for channel `INDEX` (0-indexed). |
+| `--profile next` | Switch to the next profile (wraps around). No-op if only one profile exists. |
+| `--profile prev` | Switch to the previous profile (wraps around). No-op if only one profile exists. |
+| `--profile <name>` | Switch to the profile with the given name (case-insensitive) or ID. |
 | `--list-sinks` | Returns a list of all active Virtual Sinks and their indices. |
 | `--list-apps` | Returns a list of all detected audio applications. |
 | `--show` | Brings the already-running window to the foreground. |
@@ -19,6 +22,16 @@ NativMix features a built-in IPC (Inter-Process Communication) server listening 
 **Mute/unmute Discord on channel 1:**
 ```bash
 nativmix --toggle-mute 1
+```
+
+**Switch to the next profile:**
+```bash
+nativmix --profile next
+```
+
+**Switch to a profile by name:**
+```bash
+nativmix --profile "Gaming"
 ```
 
 **List all active V-Sinks:**

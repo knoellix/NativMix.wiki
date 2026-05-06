@@ -8,6 +8,9 @@ NativMix verfügt über einen integrierten IPC-Server (Inter-Process Communicati
 | :--- | :--- |
 | `--hidden` | Startet minimiert im System-Tray (ohne Fenster). |
 | `--toggle-mute <INDEX>` | Schaltet Mute für Kanal `INDEX` um (0-basiert). |
+| `--profile next` | Wechselt zum nächsten Profil (mit Überlauf). Keine Aktion bei nur einem Profil. |
+| `--profile prev` | Wechselt zum vorherigen Profil (mit Überlauf). Keine Aktion bei nur einem Profil. |
+| `--profile <name>` | Wechselt zum Profil mit dem angegebenen Namen (Groß-/Kleinschreibung egal) oder der ID. |
 | `--list-sinks` | Zeigt alle aktiven Virtual Sinks und deren Indizes an. |
 | `--list-apps` | Zeigt alle erkannten Audio-Anwendungen an. |
 | `--show` | Bringt das bereits laufende Fenster in den Vordergrund. |
@@ -19,6 +22,16 @@ NativMix verfügt über einen integrierten IPC-Server (Inter-Process Communicati
 **Discord auf Kanal 1 stummschalten/aufheben:**
 ```bash
 nativmix --toggle-mute 1
+```
+
+**Zum nächsten Profil wechseln:**
+```bash
+nativmix --profile next
+```
+
+**Zu einem Profil per Name wechseln:**
+```bash
+nativmix --profile "Gaming"
 ```
 
 **Alle aktiven V-Sinks anzeigen:**
