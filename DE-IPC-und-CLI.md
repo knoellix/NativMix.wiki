@@ -7,7 +7,8 @@ NativMix verfügt über einen integrierten IPC-Server (Inter-Process Communicati
 | Befehl | Beschreibung |
 | :--- | :--- |
 | `--hidden` | Startet minimiert im System-Tray (ohne Fenster). |
-| `--toggle-mute <INDEX>` | Schaltet Mute für Kanal `INDEX` um (0-basiert). |
+| `--toggle-mute <KANAL>` | Schaltet Mute für Kanal `KANAL` um (1-basiert: 1 = erster Kanal). |
+| `--vol <KANAL> <PROZENT>` | Setzt die Lautstärke eines Kanals (1-basiert, 0–100 %). Die Hardware übernimmt wieder, sobald der Fader bewegt wird. |
 | `--profile next` | Wechselt zum nächsten Profil (mit Überlauf). Keine Aktion bei nur einem Profil. |
 | `--profile prev` | Wechselt zum vorherigen Profil (mit Überlauf). Keine Aktion bei nur einem Profil. |
 | `--profile <name>` | Wechselt zum Profil mit dem angegebenen Namen (Groß-/Kleinschreibung egal) oder der ID. |
@@ -22,6 +23,16 @@ NativMix verfügt über einen integrierten IPC-Server (Inter-Process Communicati
 **Discord auf Kanal 1 stummschalten/aufheben:**
 ```bash
 nativmix --toggle-mute 1
+```
+
+**Kanal 2 auf 75 % setzen (z. B. per Hotkey oder motorisiertem Fader-Skript):**
+```bash
+nativmix --vol 2 75
+```
+
+**Kanal 1 stummschalten durch Setzen auf 0 %:**
+```bash
+nativmix --vol 1 0
 ```
 
 **Zum nächsten Profil wechseln:**
@@ -55,7 +66,7 @@ Die Befehle lassen sich als Tastenkürzel im Desktop-Environment einrichten.
 
 **KDE (Systemeinstellungen → Kurzbefehle → Eigene Kurzbefehle):**
 ```
-Befehl: sh -c "/usr/bin/nativmix --toggle-mute 0"
+Befehl: sh -c "/usr/bin/nativmix --toggle-mute 1"
 ```
 
 **GNOME / Hyprland / Sway** — Keybind auf denselben Befehl setzen.
