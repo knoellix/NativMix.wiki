@@ -50,9 +50,11 @@ Profile speichern die Kanal-Konfiguration (App-Zuweisungen, V-Sink-Einstellungen
 
 - **Profile wechseln** über das Dropdown in der Titelleiste, den IPC-Befehl `--profile next/prev/name` oder zuweisbare MIDI-CCs.
 - **Umbenennen** per Klick auf den Profilnamen im Dropdown — der neue Name wird automatisch gespeichert (500 ms Debounce).
-- **Hinzufügen** eines neuen Profils über den **+**-Button neben dem Dropdown.
+- **Hinzufügen** eines neuen Profils über den **+**-Button neben dem Dropdown — das neue Profil übernimmt automatisch die aktuellen Kanal-Zuweisungen, V-Sink-Einstellungen und Fader-Positionen.
 - **Löschen** des aktuellen Profils über den Profil-Bereich im Einstellungs-Panel (deaktiviert, wenn nur ein Profil vorhanden ist).
+- **Profil speichern** — Speichert den aktuellen Zustand explizit über den **Profil speichern**-Button im Profil-Bereich des Einstellungs-Panels.
 - **Fader-Positionen laden beim Wechsel** — wenn aktiviert (pro Profil gespeichert), werden beim Wechsel zu diesem Profil sofort die gespeicherten Fader-Pegel angewendet. Der Hardware-Input wird dann pro Kanal unterdrückt, bis die erste physische Bewegung erkannt wird (Fader-Takeover).
+- **Lautstärke per CLI setzen** — `nativmix --vol KANAL PROZENT` setzt die Lautstärke eines Kanals sofort (1-basiert, 0–100 %). Die Hardware übernimmt automatisch wieder, sobald der Fader bewegt wird — ideal für motorisierte Fader-Setups.
 - **MIDI-CC-Umschaltung** — globale Nächstes/Vorheriges-CCs und/oder ein direktes CC pro Profil über den ausklappbaren Bereich „Profile Switching (MIDI)" im Einstellungs-Panel zuweisen.
 
 ## Einstellungen
@@ -69,7 +71,7 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 | Transparenz | Fenstertransparenz ein-/ausschalten. |
 | Invert-Option anzeigen | Zeigt oder verbirgt die „Invertieren"-Checkbox pro Kanal im Hauptmixer. |
 | VU Meter (experimental) | Im aktuellen Release nicht enthalten — experimentell, kein geplantes Veröffentlichungsdatum. |
-| **Profile** *(ausklappbar)* | Fader-Positionen laden beim Wechsel (pro Profil); Aktuelles Profil löschen. |
+| **Profile** *(ausklappbar)* | Fader-Positionen laden beim Wechsel (pro Profil); Profil speichern; Aktuelles Profil löschen. |
 | **Profile Switching (MIDI)** *(ausklappbar)* | MIDI-CCs für Nächstes Profil, Vorheriges Profil und ein direktes CC für das aktive Profil zuweisen. Alle per Learn-Button lernbar. |
 | **Debug Controls** *(ausklappbar)* | Panic Button (Audio-Routing zurücksetzen), MIDI Panic (MIDI-Thread neu starten), Debug-Logging-Toggle, Log-Ordner öffnen. |
 
