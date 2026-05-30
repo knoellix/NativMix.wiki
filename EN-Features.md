@@ -74,6 +74,7 @@ The settings panel uses collapsible sections — click a section title to expand
 | VU Meter (experimental) | Not available in the current release — experimental, no release date planned. |
 | **Profile** *(collapsible)* | Load fader positions on switch (per-profile toggle); Save Profile button; Delete current profile button. |
 | **Profile Switching (MIDI)** *(collapsible)* | Assign MIDI CCs for Next profile, Previous profile, and a direct CC for the currently active profile. All learnable via Learn buttons. |
+| Sync fader position to MIDI controller | Sends outbound MIDI CC on volume changes to the physical controller (default: off). `hybrid` / `midi_only` only. See [[MIDI Control|EN-MIDI-Control]]. |
 | **Debug Controls** *(collapsible)* | Panic Button (reset audio routing), MIDI Panic (restart MIDI thread), Debug Logging toggle, Open Log Folder. |
 
 ## Channel Management

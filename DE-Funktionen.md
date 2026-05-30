@@ -74,6 +74,7 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 | VU Meter (experimental) | Im aktuellen Release nicht enthalten — experimentell, kein geplantes Veröffentlichungsdatum. |
 | **Profile** *(ausklappbar)* | Fader-Positionen laden beim Wechsel (pro Profil); Profil speichern; Aktuelles Profil löschen. |
 | **Profile Switching (MIDI)** *(ausklappbar)* | MIDI-CCs für Nächstes Profil, Vorheriges Profil und ein direktes CC für das aktive Profil zuweisen. Alle per Learn-Button lernbar. |
+| Sync fader position to MIDI controller | Sendet outbound MIDI-CC bei Lautstärkeänderungen an den physischen Controller (Standard: aus). Nur `hybrid` / `midi_only`. Details: [[MIDI-Steuerung|DE-MIDI-Steuerung]]. |
 | **Debug Controls** *(ausklappbar)* | Panic Button (Audio-Routing zurücksetzen), MIDI Panic (MIDI-Thread neu starten), Debug-Logging-Toggle, Log-Ordner öffnen. |
 
 ## Kanalverwaltung
