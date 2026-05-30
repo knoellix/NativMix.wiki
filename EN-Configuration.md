@@ -12,6 +12,16 @@ NativMix follows the XDG Base Directory Specification:
 
 The config file is created automatically on first launch with sensible defaults.
 
+## Profile & channel data (v7+)
+
+Since config version 7, **channel assignments and per-channel settings live in profile files**, not in `config.json`. The active profile ID is stored in the main config:
+
+| Type | Path |
+| :--- | :--- |
+| Profiles | `~/.config/nativmix/profiles/*.json` |
+
+Each profile JSON holds its own channel list (app names, V-Sink flags, fader positions, MIDI CC mappings, etc.). See [[Features|EN-Features]] for day-to-day use.
+
 ## Log Rotation
 
 Logs rotate automatically at 5 MB, keeping the last 3 files.

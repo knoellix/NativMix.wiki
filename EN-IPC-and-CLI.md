@@ -7,7 +7,8 @@ NativMix features a built-in IPC (Inter-Process Communication) server listening 
 | Command | Description |
 | :--- | :--- |
 | `--hidden` | Start minimized to tray (no window shown). |
-| `--toggle-mute <INDEX>` | Toggles mute for channel `INDEX` (0-indexed). |
+| `--toggle-mute <CHANNEL>` | Toggles mute for channel `CHANNEL` (1-based: 1 = first channel). |
+| `--vol <CHANNEL> <PERCENT>` | Sets a channel's volume (1-based channel, 0–100 %). Hardware fader takeover resumes on the next physical fader movement. |
 | `--profile next` | Switch to the next profile (wraps around). No-op if only one profile exists. |
 | `--profile prev` | Switch to the previous profile (wraps around). No-op if only one profile exists. |
 | `--profile <name>` | Switch to the profile with the given name (case-insensitive) or ID. |
@@ -22,6 +23,16 @@ NativMix features a built-in IPC (Inter-Process Communication) server listening 
 **Mute/unmute Discord on channel 1:**
 ```bash
 nativmix --toggle-mute 1
+```
+
+**Set channel 2 to 75 % (e.g. via hotkey or motorised fader script):**
+```bash
+nativmix --vol 2 75
+```
+
+**Mute channel 1 by setting volume to 0 %:**
+```bash
+nativmix --vol 1 0
 ```
 
 **Switch to the next profile:**
@@ -55,7 +66,7 @@ You can bind any of these commands to keyboard shortcuts in your desktop environ
 
 **KDE (System Settings → Shortcuts → Custom Shortcuts):**
 ```
-Command: sh -c "/usr/bin/nativmix --toggle-mute 0"
+Command: sh -c "/usr/bin/nativmix --toggle-mute 1"
 ```
 
 **GNOME / Hyprland / Sway** — add a keybind pointing to the same command.

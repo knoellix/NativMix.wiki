@@ -63,7 +63,8 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 
 | Einstellung | Beschreibung |
 | :--- | :--- |
-| Serielle Port-Auswahl | Port wählen oder Auto-Erkennung nutzen. Der verbundene Port wird mit ★ markiert. |
+| Serielle Port-Auswahl | Port wählen oder Auto-Erkennung nutzen. Der verbundene Port wird mit ★ markiert. Das Feld ist editierbar (auch Symlinks wie `/dev/deej`). |
+| Auto-discover Device | Wenn deaktiviert, verbindet sich NativMix nur mit dem eingetragenen Port — verhindert falsche Geräte bei mehreren USB-Serial-Adaptern. |
 | Master-Ausgang | Wähle das Standard-Wiedergabegerät direkt aus NativMix. |
 | Fader Curve Intensity | Anpassung der Lautstärkekurve (Linear » Quadratisch » Kubisch). |
 | Don't hide | Beim Schließen (X) wird das Fenster nur in den System-Tray minimiert. |
@@ -100,5 +101,6 @@ Klicke auf den **Compact**-Toggle in der Fenster-Titelleiste, um den Mixer auf e
 ## Tray-Icon
 
 - Linksklick oder Doppelklick zum Ein-/Ausblenden des Hauptfensters.
+- Nach dem Wiederöffnen aus dem Tray zeigen die Fader-Slider wieder die gespeicherten Positionen (ab v1.0.14).
 - Rechtsklick öffnet das Tray-Menü: **Anzeigen / Ausblenden** — **Einstellungen …** — **NativMix neu starten** — **NativMix beenden**.
 

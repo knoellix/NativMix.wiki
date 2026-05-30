@@ -18,6 +18,12 @@ Any deej-compatible firmware works — including the original deej firmware or c
 
 **[deejHotkey](https://github.com/knoellix/deejHotkey)** is an alternative firmware with some extras, such as a built-in cooldown between value changes. If you are running custom firmware with additional features (switches, LEDs, etc.), feel free to open a feature request in the [Issue Tracker](https://github.com/knoelliX/NativMix/issues).
 
+### Example sketch (USB-MIDI)
+
+The NativMix repository includes a **reference sketch** under [`arduino/`](https://github.com/knoellix/NativMix/tree/main/arduino) (`nativmix_midi_controller.ino`) for an ATmega32u4 board with pots, buttons, and WS2812B LEDs. The README there covers wiring and the CC protocol.
+
+> **Note:** This sketch is provided as an example and has not been daily-driver tested by the maintainer yet — verify hardware, CC assignments, and LED feedback on your own setup.
+
 ## Baud Rate
 
 The default baud rate is **9600**, which matches both the original deej firmware and deejHotkey.

@@ -10,6 +10,9 @@
 **Serial port disconnects frequently**
 - This is usually a USB cable or power issue. Hot-Plug reconnection is automatic.
 
+**Briefly wrong fader values right after USB reconnect**
+- Fixed in **v1.0.14**: transient reconnect frames with a mismatched channel count are discarded. On older versions, wait until the Arduino sends stable values again, or update to v1.0.14+.
+
 ---
 
 ## Audio / PipeWire
@@ -44,6 +47,12 @@ In the stream picker (`+ App` button), anonymous streams are labelled `[no proce
 **App is muted and does not unmute**
 - Move the physical slider significantly (>5% from the position when it was muted) to trigger auto-unmute.
 - Or click the mute button in the NativMix GUI.
+
+**GNOME: system volume feels sluggish or stutters**
+- Fixed in **v1.0.14** (redundant Pulse volume writes). Most noticeable when a channel is mapped to **System Master** and volume is adjusted through NativMix. Update to v1.0.14+.
+
+**Fader sliders show 100 % after hiding to tray and reopening, but audio levels are correct**
+- Fixed in **v1.0.14** — only the on-screen slider position was stale; audio routing was already correct. Update to v1.0.14+.
 
 ---
 

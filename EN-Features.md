@@ -63,7 +63,8 @@ The settings panel uses collapsible sections — click a section title to expand
 
 | Setting | Description |
 | :--- | :--- |
-| Serial Port Selection | Choose port or leave on auto-detect. Connected port is marked with ★. |
+| Serial Port Selection | Choose port or leave on auto-detect. Connected port is marked with ★. The field is editable (symlinks like `/dev/deej` work). |
+| Auto-discover Device | When disabled, NativMix connects only to the configured port — prevents wrong device selection when multiple USB serial adapters are present. |
 | Master Output Selector | Choose the default playback device directly from NativMix. |
 | Fader Curve Intensity | Adjust the volume curve (Linear » Quadratic » Cubic). |
 | Don't hide | Closing the window (X) only hides it to the system tray. |
@@ -100,5 +101,6 @@ Click the **Compact** toggle in the main window top bar to collapse the mixer to
 ## Tray Icon
 
 - Left-click or double-click to show/hide the main window.
+- After reopening from the tray, fader sliders reflect saved positions again (since v1.0.14).
 - Right-click to open the tray menu: **Show / Hide** — **Settings …** — **Restart NativMix** — **Quit NativMix**.
 

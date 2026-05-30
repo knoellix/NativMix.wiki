@@ -18,6 +18,12 @@ Grundsätzlich funktioniert jede deej-kompatible Firmware — auch die originale
 
 **[deejHotkey](https://github.com/knoellix/deejHotkey)** ist eine alternative Firmware mit einigen Extras, z.B. einem eingebauten Cooldown zwischen Wertänderungen. Wer bereits eine eigene Firmware mit Zusatzfunktionen (Schalter, LEDs, o.ä.) betreibt, kann gerne ein Feature-Request im [Issue Tracker](https://github.com/knoelliX/NativMix/issues) stellen.
 
+### Beispiel-Sketch (USB-MIDI)
+
+Im NativMix-Repository liegt unter [`arduino/`](https://github.com/knoellix/NativMix/tree/main/arduino) ein **Referenz-Sketch** (`nativmix_midi_controller.ino`) für ein ATmega32u4-Board mit Potis, Tastern und WS2812B-LEDs. Die README dort beschreibt Verdrahtung und das CC-Protokoll.
+
+> **Hinweis:** Dieser Sketch ist als Beispiel gedacht und vom Maintainer noch nicht im Alltag verifiziert — Hardware, CC-Zuweisungen und LED-Feedback bitte auf dem eigenen Setup prüfen.
+
 ## Baudrate
 
 Die Standardbaudrate ist **9600** — passend zur originalen deej-Firmware und zu deejHotkey.

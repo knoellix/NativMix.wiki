@@ -10,6 +10,9 @@
 **Serieller Port trennt sich häufig**
 - Meist ein USB-Kabel- oder Stromproblem. Die Hot-Plug-Wiederverbindung ist automatisch.
 
+**Kurz falsche Fader-Werte direkt nach USB-Reconnect**
+- Behoben in **v1.0.14**: Transiente Reconnect-Frames mit falscher Kanalanzahl werden verworfen. Bei älteren Versionen kurz warten, bis der Arduino wieder stabile Werte sendet, oder auf v1.0.14+ aktualisieren.
+
 ---
 
 ## Audio / PipeWire
@@ -44,6 +47,12 @@ Im Stream-Picker (`+ App`-Schaltfläche) werden anonyme Streams mit `[no process
 **App ist stummgeschaltet und wird nicht wieder laut**
 - Bewege den physischen Regler deutlich (>5% von der Position beim Stummschalten) — das löst den Auto-Unmute aus.
 - Oder klicke den Mute-Button im NativMix-GUI.
+
+**GNOME: Systemlautstärke reagiert träge oder stockt**
+- Behoben in **v1.0.14** (redundante Pulse-Volume-Writes). Tritt vor allem auf, wenn ein Kanal auf **System Master** gemappt ist und die Lautstärke über NativMix gesteuert wird. Auf v1.0.14+ aktualisieren.
+
+**Fader-Slider zeigen 100 % nach Tray-Schließen und Neuöffnen, obwohl die Lautstärke stimmt**
+- Behoben in **v1.0.14** — nur die GUI-Position war veraltet, das Audio-Routing war korrekt. Auf v1.0.14+ aktualisieren.
 
 ---
 
