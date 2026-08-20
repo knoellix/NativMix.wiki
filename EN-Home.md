@@ -8,6 +8,7 @@ It connects physical Arduino potentiometers via USB directly to the PipeWire/Pul
 ## Contents
 
 - [[Installation|EN-Installation]]
+- [[Flatpak|EN-Flatpak]]
 - [[Hardware Setup|EN-Hardware-Setup]]
 - [[Features|EN-Features]]
 - [[Virtual Sinks (V-Sinks)|EN-Virtual-Sinks]]

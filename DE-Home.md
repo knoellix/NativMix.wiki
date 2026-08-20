@@ -8,6 +8,7 @@ Er verbindet physische Arduino-Potentiometer über USB mit dem PipeWire/PulseAud
 ## Inhaltsverzeichnis
 
 - [[Installation|DE-Installation]]
+- [[Flatpak|DE-Flatpak]]
 - [[Hardware-Setup|DE-Hardware-Setup]]
 - [[Funktionen|DE-Funktionen]]
 - [[Virtual Sinks (V-Sinks)|DE-Virtual-Sinks]]

@@ -2,6 +2,7 @@
 
 - [[Home|EN-Home]]
 - [[Installation|EN-Installation]]
+- [[Flatpak|EN-Flatpak]]
 - [[Hardware Setup|EN-Hardware-Setup]]
 - [[Features|EN-Features]]
 - [[Virtual Sinks|EN-Virtual-Sinks]]
@@ -17,6 +18,7 @@
 
 - [[Start|DE-Home]]
 - [[Installation|DE-Installation]]
+- [[Flatpak|DE-Flatpak]]
 - [[Hardware-Setup|DE-Hardware-Setup]]
 - [[Funktionen|DE-Funktionen]]
 - [[Virtual Sinks|DE-Virtual-Sinks]]

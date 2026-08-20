@@ -37,6 +37,16 @@ yay -S nativmix
 
 ---
 
+## Flatpak (portable fallback)
+
+NativMix can also be installed as a Flatpak when native packages are unavailable or you prefer sandboxed installs. **Not on Flathub yet** — local build from the repository.
+
+→ **Full guide:** [[Flatpak|EN-Flatpak]]
+
+**Theme note:** The Flatpak does **not** use your native desktop theme (Breeze/Kvantum). It uses a dedicated **light/dark** palette; light vs dark follows your system setting automatically at startup via the XDG portal.
+
+---
+
 ## OBS Packages (openSUSE, Fedora, Ubuntu, Linux Mint, Debian, Raspberry Pi)
 
 [![OBS Build Status](https://build.opensuse.org/projects/home:knoelliX/packages/nativmix/badge.svg)](https://software.opensuse.org/download.html?project=home%3AknoelliX&package=nativmix)
