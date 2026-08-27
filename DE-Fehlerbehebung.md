@@ -59,7 +59,7 @@ Im Stream-Picker (`+ App`-Schaltfläche) werden anonyme Streams mit `[no process
 
 **App springt zwischen Easy Effects und NativMix (Ping-Pong)**
 - Behoben ab **v1.0.19+**: liegt der Stream auf einem Easy-Effects-Sink, lässt NativMix ihn dort. Lautstärke/Mute greifen weiter am Stream.
-- App bewusst bei EE (oder einem anderen Nicht-NM-Sink) lassen: Rechtsklick auf die App → **NativMix-Routing pausieren**.
+- App bewusst bei EE (oder einem anderen Nicht-NM-Sink) lassen: Rechtsklick auf die App → **Pause NativMix routing**.
 - Routing wieder von NativMix übernehmen: App von Easy Effects wegnehmen (oder Pause beenden) — danach routet NativMix wieder auf den Kanal-V-Sink bzw. den Standard-Sink.
 
 ## Virtual Sinks

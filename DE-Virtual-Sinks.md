@@ -38,7 +38,7 @@ NativMix will das **Ziel** gemappter Apps besitzen (V-Sink wenn aktiv, sonst der
 
 **Automatischer Hold:** Sitzt ein Playback-Stream bereits auf einem Easy-Effects-Processing-Sink, **verschiebt** NativMix ihn nicht. Lautstärke und Mute greifen weiter am **Stream** (vor EE), nicht am gemeinsamen EE-Gerät.
 
-**Manuelle Pause:** Rechtsklick auf eine App in der Kanalliste → **NativMix-Routing pausieren** / **fortsetzen…**. Pro Profil als `routing_paused_apps` gespeichert. Gleiche Regel wie EE-Hold: kein Ziel-Reclaim; Lautstärke/Mute bleiben.
+**Manuelle Pause:** Rechtsklick auf eine App in der Kanalliste → **Pause NativMix routing** / **Resume NativMix routing**. Pro Profil als `routing_paused_apps` gespeichert. Gleiche Regel wie EE-Hold: kein Ziel-Reclaim; Lautstärke/Mute bleiben.
 
 **Label-Farbe:** Akzent, wenn NativMix das Ziel besitzt; abgedunkelt, wenn pausiert oder extern gehalten (z. B. Easy Effects).
 
