@@ -18,6 +18,8 @@
 - **Geräte-Modus** — Steuere die Lautstärke physikalischer Audio-Geräte direkt (Lautsprecher, Kopfhörer, Mikrofone). *(nur Linux)*
 - **App-Pinning** — Apps können einem Kanal zugewiesen werden, auch wenn sie gerade nicht laufen. Im `+ App`-Dialog gibt es dazu den Eintrag „✏ App-Name eingeben…" am Ende der Liste.
 - **Virtuelle Sinks (V-Sinks)** — Leitet eine App durch einen dedizierten PipeWire Null-Sink, sodass der Hardware-Regler die Sink-Lautstärke steuert, nicht direkt die App. Verhindert Lautstärke-Knalls bei Seek-Operationen. *(nur Linux / PipeWire)*
+- **Easy-Effects-Koexistenz** — Streams, die bereits auf einem Easy-Effects-Sink liegen, bleiben dort (kein Zurückholen auf V-Sink oder Standard-Sink). Lautstärke/Mute steuern weiter den Stream. *(nur Linux / PipeWire)*
+- **Routing-Pause pro App** — Rechtsklick auf eine App-Zeile → NativMix-Ziel-Routing pausieren/fortsetzen (im Profil gespeichert). Label-Farbe: Akzent = von NM geroutet; abgedunkelt = pausiert oder extern gehalten.
 
 > **PipeWire erforderlich für V-Sinks:** Virtuelle Sinks benötigen `pw-link` und `pw-dump` aus PipeWire. Nicht verfügbar auf reinen PulseAudio-Systemen oder Windows.
 
@@ -79,6 +81,7 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 
 ## Kanalverwaltung
 
+- **Drag-and-Drop-Reihenfolge** — Ziehe einen Kanal-Strip am Grip/Separator (nicht am Label — das benennt um), damit die GUI zur physischen MIDI-/Arduino-Reihenfolge passt. Im Kompaktmodus deaktiviert. Reihenfolge im Profil als `channel_order`.
 - **Kanal umbenennen** — Doppelklick auf das Kanallabel (z.B. „CH 1") öffnet einen Dialog zum Umbenennen. Der Name wird gespeichert und bleibt nach einem Neustart erhalten.
 - **Kanalanzahl (USB/Arduino)** — Die Anzahl der Kanäle wird automatisch vom Arduino bestimmt. Schickt der Arduino z.B. 5 Werte, erscheinen 5 Kanäle — keine manuelle Konfiguration nötig.
 - **MIDI-Kanäle** — Im MIDI-Modus können Kanäle manuell über **+ Add MIDI Channel** hinzugefügt und entfernt werden. Mit **✏ Edit MIDI Channel** werden die kanalspezifischen Learn-, Mute-CC- und Delete-Buttons eingeblendet.

@@ -32,3 +32,15 @@ By creating a Virtual Sink as an intermediary, NativMix decouples the applicatio
 > [!TIP]
 > Use the **Panic Button** in settings to immediately evacuate all apps from V-Sinks and destroy them — useful if something gets stuck.
 
+## Easy Effects & external routing
+
+NativMix wants to own the **destination** of mapped apps (V-Sink when enabled, otherwise the system default sink). [Easy Effects](https://github.com/wwmm/easyeffects) may move the same apps onto `easyeffects_sink` (or similar). Fighting over the destination caused audio ping-pong.
+
+**Automatic hold:** If a playback stream is already on an Easy Effects processing sink, NativMix **does not move it**. Volume and mute still apply on that **stream** (before EE), not on the shared EE device.
+
+**Manual pause:** Right-click an app in the channel list → **Pause NativMix routing** / **Resume…**. Persisted per profile as `routing_paused_apps`. Same rule as EE hold: no destination reclaim; volume/mute stay.
+
+**Label color:** Accent when NativMix owns the destination; muted/disabled when paused or externally held (e.g. Easy Effects).
+
+Apps on the same channel are independent — one can sit on Easy Effects while others stay on the V-Sink or default sink.
+

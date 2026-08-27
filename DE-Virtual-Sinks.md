@@ -32,3 +32,15 @@ Durch einen Virtual Sink als Zwischenschicht entkoppelt NativMix die App vom phy
 > [!TIP]
 > Nutze den **Panic Button** in den Einstellungen, um sofort alle Apps aus V-Sinks zu evakuieren und die Sinks zu entfernen — hilfreich wenn etwas hängt.
 
+## Easy Effects & externes Routing
+
+NativMix will das **Ziel** gemappter Apps besitzen (V-Sink wenn aktiv, sonst der System-Standard-Sink). [Easy Effects](https://github.com/wwmm/easyeffects) kann dieselben Apps auf `easyeffects_sink` (o. Ä.) legen. Gegenseitiges Zurückholen führte zu Ping-Pong.
+
+**Automatischer Hold:** Sitzt ein Playback-Stream bereits auf einem Easy-Effects-Processing-Sink, **verschiebt** NativMix ihn nicht. Lautstärke und Mute greifen weiter am **Stream** (vor EE), nicht am gemeinsamen EE-Gerät.
+
+**Manuelle Pause:** Rechtsklick auf eine App in der Kanalliste → **NativMix-Routing pausieren** / **fortsetzen…**. Pro Profil als `routing_paused_apps` gespeichert. Gleiche Regel wie EE-Hold: kein Ziel-Reclaim; Lautstärke/Mute bleiben.
+
+**Label-Farbe:** Akzent, wenn NativMix das Ziel besitzt; abgedunkelt, wenn pausiert oder extern gehalten (z. B. Easy Effects).
+
+Apps auf demselben Kanal sind unabhängig — eine kann auf Easy Effects liegen, andere auf V-Sink oder Standard-Sink.
+

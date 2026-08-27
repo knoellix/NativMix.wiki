@@ -56,6 +56,12 @@ In the stream picker (`+ App` button), anonymous streams are labelled `[no proce
 
 ---
 
+
+**App jumps between Easy Effects and NativMix (ping-pong)**
+- Fixed in **v1.0.19+**: if the stream is on an Easy Effects sink, NativMix leaves it there. Volume/mute still work on the stream.
+- To keep an app on EE (or any non-NM sink) deliberately: right-click the app → **Pause NativMix routing**.
+- To let NativMix reclaim routing again: move the app off Easy Effects (or resume routing), then NativMix will route to the channel V-Sink or the default sink as configured.
+
 ## Virtual Sinks
 
 **App is silent after enabling a V-Sink**

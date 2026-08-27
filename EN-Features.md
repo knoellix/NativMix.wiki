@@ -18,6 +18,8 @@
 - **Hardware Mode** — Directly control the volume of physical audio devices (speakers, headphones, or microphones). *(Linux only)*
 - **App Pinning** — Apps can be assigned to a channel even when they are not currently running. Use the „✏ Enter App Name…" entry at the bottom of the `+ App` picker.
 - **Virtual Sinks (V-Sinks)** — Routes an app through a dedicated PipeWire null-sink so the hardware fader controls the sink volume, not the app directly. Prevents seek-related volume spikes. *(Linux / PipeWire only)*
+- **Easy Effects coexistence** — Streams already on an Easy Effects sink are left there (no reclaim to V-Sink or default). Volume/mute still control the stream. *(Linux / PipeWire only)*
+- **Per-app routing pause** — Right-click an app row → pause/resume NativMix destination routing (saved in the profile). Label color: accent = NM-routed; muted = paused or externally held.
 
 > **PipeWire required for V-Sinks:** Virtual Sinks require `pw-link` and `pw-dump` from PipeWire. Not available on PulseAudio-only systems or Windows.
 
@@ -79,6 +81,7 @@ The settings panel uses collapsible sections — click a section title to expand
 
 ## Channel Management
 
+- **Drag-and-drop reorder** — Drag a channel strip by the grip/separator (not the label — that renames) to match physical MIDI/Arduino order. Disabled in compact mode. Order is stored in the profile as `channel_order`.
 - **Channel Renaming** — Double-click a channel label (e.g. "CH 1") to rename it. The name is persisted and restored after a restart.
 - **Channel Count (USB/Arduino)** — The number of channels is determined automatically by the Arduino. If the Arduino sends 5 values, 5 channels appear — no manual configuration needed.
 - **MIDI Channels** — In MIDI mode, channels can be added and removed manually via **+ Add MIDI Channel**. Click **✏ Edit MIDI Channel** to reveal per-channel Learn, Mute-CC, and Delete buttons.
