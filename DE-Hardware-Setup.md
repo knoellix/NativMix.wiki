@@ -18,6 +18,8 @@ Grundsätzlich funktioniert jede deej-kompatible Firmware — auch die originale
 
 **[deejHotkey](https://github.com/knoellix/deejHotkey)** ist eine alternative Firmware mit einigen Extras, z.B. einem eingebauten Cooldown zwischen Wertänderungen. Wer bereits eine eigene Firmware mit Zusatzfunktionen (Schalter, LEDs, o.ä.) betreibt, kann gerne ein Feature-Request im [Issue Tracker](https://github.com/knoelliX/NativMix/issues) stellen.
 
+Sketches, die **F13–F24** (oder HID-Media-Keys) als USB-Tastatur senden, laufen über das OS — nicht über das Serial-Volume-Protokoll. Unter **Windows** die Tasten mit AutoHotkey v2 belegen — siehe [[Windows: AutoHotkey|DE-Windows-AutoHotkey]]. Unter Linux: Desktop-Hotkeys auf `nativmix --toggle-mute N` ([[IPC & CLI|DE-IPC-und-CLI]]).
+
 ### Beispiel-Sketch (USB-MIDI)
 
 Im NativMix-Repository liegt unter [`arduino/`](https://github.com/knoellix/NativMix/tree/main/arduino) ein **Referenz-Sketch** (`nativmix_midi_controller.ino`) für ein ATmega32u4-Board mit Potis, Tastern und WS2812B-LEDs. Die README dort beschreibt Verdrahtung und das CC-Protokoll.

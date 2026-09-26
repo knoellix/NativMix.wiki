@@ -18,6 +18,8 @@ Any deej-compatible firmware works — including the original deej firmware or c
 
 **[deejHotkey](https://github.com/knoellix/deejHotkey)** is an alternative firmware with some extras, such as a built-in cooldown between value changes. If you are running custom firmware with additional features (switches, LEDs, etc.), feel free to open a feature request in the [Issue Tracker](https://github.com/knoelliX/NativMix/issues).
 
+Sketches that send **F13–F24** (or HID media keys) as a USB keyboard are handled by the OS, not by the serial volume protocol. On **Windows**, map those keys with AutoHotkey v2 — see [[Windows: AutoHotkey|EN-Windows-AutoHotkey]]. On Linux, use desktop hotkeys calling `nativmix --toggle-mute N` ([[IPC & CLI|EN-IPC-and-CLI]]).
+
 ### Example sketch (USB-MIDI)
 
 The NativMix repository includes a **reference sketch** under [`arduino/`](https://github.com/knoellix/NativMix/tree/main/arduino) (`nativmix_midi_controller.ino`) for an ATmega32u4 board with pots, buttons, and WS2812B LEDs. The README there covers wiring and the CC protocol.

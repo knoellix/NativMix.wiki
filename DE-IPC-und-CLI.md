@@ -71,6 +71,8 @@ Befehl: sh -c "/usr/bin/nativmix --toggle-mute 1"
 
 **GNOME / Hyprland / Sway** — Keybind auf denselben Befehl setzen.
 
+**Windows:** Kein KDE-Kurzbefehl-Dialog. Stattdessen **AutoHotkey v2**, um F13–F24 (oder andere Tasten) auf `nativmix.exe --toggle-mute N`, Mic-Mute oder Media-Keys zu legen — siehe [[Windows: AutoHotkey|DE-Windows-AutoHotkey]].
+
 > [!NOTE]
 > Eine zweite NativMix-Instanz mit einem IPC-Befehl verbindet sich mit der laufenden Instanz und beendet sich sofort — es wird kein zweites GUI-Fenster geöffnet.
 

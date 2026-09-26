@@ -14,6 +14,7 @@ Er verbindet physische Arduino-Potentiometer über USB mit dem PipeWire/PulseAud
 - [[Virtual Sinks (V-Sinks)|DE-Virtual-Sinks]]
 - [[MIDI-Steuerung|DE-MIDI-Steuerung]]
 - [[IPC & CLI-Steuerung|DE-IPC-und-CLI]]
+- [[Windows: AutoHotkey v2|DE-Windows-AutoHotkey]]
 - [[Konfiguration|DE-Konfiguration]]
 - [[Berechtigungen|DE-Berechtigungen]]
 - [[Fehlerbehebung|DE-Fehlerbehebung]]

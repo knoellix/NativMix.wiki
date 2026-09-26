@@ -160,7 +160,10 @@ sudo apt install nativmix
 2. Run the installer
 3. Launch NativMix from the Start Menu or Desktop shortcut
 
+**Tips:** Arduino buttons that send F13–F24 (or media keys) can be wired to mic mute, NativMix `--toggle-mute`, or Play/Pause via **AutoHotkey v2** — see [[Windows: AutoHotkey|EN-Windows-AutoHotkey]].
+
 ---
+
 
 ## Dependencies
 
