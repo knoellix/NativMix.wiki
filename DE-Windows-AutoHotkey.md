@@ -66,10 +66,12 @@ Jeden physischen Button nur **einer** Aufgabe zuordnen (Mic-Mute **oder** NativM
 | Autostart | Verknüpfung der `.ahk`-Datei im Windows-Autostart-Ordner (oder Aufgabenplanung), wenn die Bindings bei jedem Login aktiv sein sollen. |
 | In-App-Hotkeys | Native Mute-Hotkeys in NativMix für Windows sind ein mögliches späteres Feature; AHK v2 schließt die Lücke heute. |
 
-## Siehe auch
+## Mute-Hotkeys in der App (Windows)
 
-- [[Installation|DE-Installation]] — Windows-Installer
-- [[Hardware-Setup|DE-Hardware-Setup]] — Arduino / deej-Protokoll
-- [[IPC & CLI|DE-IPC-und-CLI]] — `--toggle-mute`, `--vol`, `--profile`, …
+NativMix kann Tasten auch ohne AutoHotkey binden:
 
-> 🇬🇧 **English:** [[Windows: AutoHotkey|EN-Windows-AutoHotkey]]
+1. Rechtsklick auf den Kanal-**Mute**-Button.
+2. **Learn hotkey…** wählen und eine Taste drücken (z. B. F13 vom Arduino).
+3. **Clear hotkey** entfernt die Bindung.
+
+Die App muss laufen. Media-Keys (Play/Pause/Next) weiterhin besser per AHK oder Firmware — siehe oben.
