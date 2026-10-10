@@ -87,6 +87,10 @@ The settings panel uses collapsible sections — click a section title to expand
 - **MIDI Channels** — In MIDI mode, channels can be added and removed manually via **+ Add MIDI Channel**. Click **✏ Edit MIDI Channel** to reveal per-channel Learn, Mute-CC, and Delete buttons.
 - **MIDI Mute-CC** — Assign a MIDI button or switch to mute-toggle any channel. Only CC value 127 triggers the toggle (button press), so faders assigned to Mute-CC are safe.
 
+## A/B Crossfader
+
+Horizontal crossfader under the channel strips: assign channels to side **A** or **B**, drive the bar with a USB poti (**Targets → Use this fader as crossfader control**, `usb`/`hybrid` only) or MIDI Learn on the bar (`hybrid`/`midi_only` + Edit MIDI mode). GUI faders keep their base level; audio uses `base × side_gain`. Full details: [[A/B Crossfader|EN-Crossfader]].
+
 ## Compact Mode
 
 Click the **Compact** toggle in the main window top bar to collapse the mixer to a fader-only view:

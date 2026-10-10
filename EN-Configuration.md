@@ -20,7 +20,7 @@ Since config version 7, **channel assignments and per-channel settings live in p
 | :--- | :--- |
 | Profiles | `~/.config/nativmix/profiles/*.json` |
 
-Each profile JSON holds its own channel list (app names, V-Sink flags, fader positions, MIDI CC mappings, etc.). See [[Features|EN-Features]] for day-to-day use.
+Each profile JSON holds its own channel list (app names, V-Sink flags, fader positions, MIDI CC mappings, labels, A/B crossfader state, etc.). Crossfader fields (enabled, position, USB control index, MIDI binding) are saved with the profile via `save_current`, not only in `config.json`. See [[Features|EN-Features]] and [[A/B Crossfader|EN-Crossfader]] for day-to-day use.
 
 ## Log Rotation
 

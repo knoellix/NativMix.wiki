@@ -20,7 +20,7 @@ Seit Config-Version 7 liegen **Kanalzuweisungen und kanalspezifische Einstellung
 | :--- | :--- |
 | Profile | `~/.config/nativmix/profiles/*.json` |
 
-Jede Profil-JSON enthält ihre eigene Kanalliste (App-Namen, V-Sink-Flags, Fader-Positionen, MIDI-CC-Zuweisungen usw.). Siehe [[Funktionen|DE-Funktionen]] für die Bedienung.
+Jede Profil-JSON enthält ihre eigene Kanalliste (App-Namen, V-Sink-Flags, Fader-Positionen, MIDI-CC-Zuweisungen, Labels, A/B-Crossfader-Zustand usw.). Crossfader-Felder (aktiv, Position, USB-Control-Index, MIDI-Binding) werden mit dem Profil über `save_current` gespeichert, nicht nur in `config.json`. Siehe [[Funktionen|DE-Funktionen]] und [[A/B-Crossfader|DE-Crossfader]].
 
 ## Log-Rotation
 

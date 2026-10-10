@@ -71,6 +71,14 @@ Aktivierung: **Einstellungen → Sync fader position to MIDI controller** (Stand
 
 > **Tipp:** Während **MIDI-Learn** auf einem Kanal aktiv ist, kann outbound Sync stören — Toggle bei Bedarf kurz deaktivieren.
 
+## Crossfader MIDI Learn
+
+Die A/B-Crossfader-Bar kann ein eigenes MIDI-CC lernen (getrennt vom Volume-Learn pro Kanal). Benötigt Edit-MIDI-Modus; in `midi_only` ist das der Weg, die Bar zu steuern (Targets weist keinen USB-Fader als Control zu). Siehe [[A/B-Crossfader|DE-Crossfader]].
+
+## Trailing CC / Throttle
+
+Eingehende Volume-CCs werden zusammengefasst, sodass der **letzte** Wert eines Bursts nach dem Throttle-Fenster immer ankommt — kein hängender Fader einen Schritt hinter der Hardware.
+
 ## Virtueller MIDI-Port
 
 Der integrierte virtuelle Port **„NativMix"** ist immer in ALSA/PipeWire verfügbar. Du kannst beliebige MIDI-Quellen via `pw-link` oder einem Patchbay wie **Helvum** oder **Carla** damit verbinden.

@@ -11,6 +11,7 @@ Er verbindet physische Arduino-Potentiometer über USB mit dem PipeWire/PulseAud
 - [[Flatpak|DE-Flatpak]]
 - [[Hardware-Setup|DE-Hardware-Setup]]
 - [[Funktionen|DE-Funktionen]]
+- [[A/B-Crossfader|DE-Crossfader]]
 - [[Virtual Sinks (V-Sinks)|DE-Virtual-Sinks]]
 - [[MIDI-Steuerung|DE-MIDI-Steuerung]]
 - [[IPC & CLI-Steuerung|DE-IPC-und-CLI]]

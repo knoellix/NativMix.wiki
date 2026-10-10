@@ -11,6 +11,7 @@ It connects physical Arduino potentiometers via USB directly to the PipeWire/Pul
 - [[Flatpak|EN-Flatpak]]
 - [[Hardware Setup|EN-Hardware-Setup]]
 - [[Features|EN-Features]]
+- [[A/B Crossfader|EN-Crossfader]]
 - [[Virtual Sinks (V-Sinks)|EN-Virtual-Sinks]]
 - [[MIDI Control|EN-MIDI-Control]]
 - [[IPC & CLI Control|EN-IPC-and-CLI]]
