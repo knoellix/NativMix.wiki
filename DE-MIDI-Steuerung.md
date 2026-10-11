@@ -73,7 +73,7 @@ Aktivierung: **Einstellungen → Sync fader position to MIDI controller** (Stand
 
 ## Crossfader MIDI Learn
 
-Die A/B-Crossfader-Bar kann ein eigenes MIDI-CC lernen (getrennt vom Volume-Learn pro Kanal). Benötigt Edit-MIDI-Modus; in `midi_only` ist das der Weg, die Bar zu steuern (Targets weist keinen USB-Fader als Control zu). Siehe [[A/B-Crossfader|DE-Crossfader]].
+Die A/B-Crossfader-Bar kann ein eigenes MIDI-CC lernen (getrennt vom Volume-Learn pro Kanal) über den **Learn**-Button oder Rechtsklick. Benötigt Edit-MIDI-Modus; in `midi_only` ist das der Weg, die Bar zu steuern (Targets weist keinen USB-Fader als Control zu). Siehe [[A/B-Crossfader|DE-Crossfader]].
 
 ## Trailing CC / Throttle
 

@@ -6,7 +6,7 @@ NativMix kann zwischen zwei Kanalgruppen (Seite **A** und Seite **B**) mit einem
 
 1. Mixer öffnen (Einrichtung nicht nur im Compact-Modus — die Bar bleibt danach auch in Compact sichtbar, wenn aktiviert).
 2. Crossfader-Zeile unter den Kanal-Strips: Feature über die Bar / den zugehörigen Schalter aktivieren (gespeichert im **aktiven Profil**).
-3. Kanäle über die Menüs **A** / **B** auf der Bar zuweisen (nur aktuell sichtbare Strips).
+3. Kanäle über die Menüs **A** / **B** auf der Bar zuweisen (nur aktuell sichtbare Strips), oder im Strip-Menü **Targets** (**Send to crossfader A / B** — unter den USB-Control-Einträgen, falls vorhanden).
 
 Kanäle mit Seite **none** bleiben vom Crossfader unberührt.
 
@@ -25,10 +25,10 @@ Zurücksetzen: **Targets → Clear crossfader control**.
 ## MIDI Learn (Bar)
 
 1. **`hybrid`** oder **`midi_only`** und **✏ Edit MIDI Channel** aktivieren (gleiche Edit-Mode-Sperre wie bei Strip-Learn).
-2. Rechtsklick auf die Crossfader-Bar → **Learn MIDI**, CC am Controller bewegen.
-3. Die Bar speichert MIDI-Kanal + CC im aktiven Profil. Löschen über **Clear MIDI**.
+2. Kompakten **Learn**-Button unter der Bar klicken (oder Rechtsklick → **Learn MIDI**), dann CC am Controller bewegen.
+3. Die Bar speichert MIDI-Kanal + CC im aktiven Profil. Löschen über Rechtsklick → **Clear MIDI**.
 
-Der Learn-Capture springt den Crossfader im selben CC-Tick nicht.
+Der Learn-Capture springt den Crossfader im selben CC-Tick nicht. Seiten-Labels zeigen zugewiesene Kanalnamen (bei schmalem Fenster gekürzt).
 
 ## Verhalten
 
@@ -37,6 +37,7 @@ Der Learn-Capture springt den Crossfader im selben CC-Tick nicht.
 | GUI vs. Audio | Fader-Widgets bleiben bei Base-%; Audio nutzt Effective-Gain. |
 | Profil | Position, Aktiv-Flag, A/B-Seiten, USB-Control-Index und MIDI-Binding liegen im **Profil** (zusammen mit Labels / Mappings). |
 | Windows | Gleiches Base×Gain-Modell unter WASAPI. |
+| Seiten-Labels | Zeigen zugewiesene Kanalnamen (bei schmalem Fenster gekürzt). |
 | Breite | Bar-Breite skaliert mit der Strip-Gruppe (ca. 2–6 Strip-Breiten), zentriert unter den Kanälen — nicht vollfensterbreit. |
 
 Siehe auch [[MIDI-Steuerung|DE-MIDI-Steuerung]] und [[Funktionen|DE-Funktionen]].

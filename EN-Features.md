@@ -89,7 +89,7 @@ The settings panel uses collapsible sections — click a section title to expand
 
 ## A/B Crossfader
 
-Horizontal crossfader under the channel strips: assign channels to side **A** or **B**, drive the bar with a USB poti (**Targets → Use this fader as crossfader control**, `usb`/`hybrid` only) or MIDI Learn on the bar (`hybrid`/`midi_only` + Edit MIDI mode). GUI faders keep their base level; audio uses `base × side_gain`. Full details: [[A/B Crossfader|EN-Crossfader]].
+Horizontal crossfader under the channel strips: assign channels to side **A** or **B** (bar menus or **Targets → Send to crossfader A/B**), drive the bar with a USB poti (**Targets → Use this fader as crossfader control**, `usb`/`hybrid` only) or MIDI Learn on the bar (`hybrid`/`midi_only` + Edit MIDI — **Learn** button or right-click). Side labels show channel names. GUI faders keep their base level; audio uses `base × side_gain`. Full details: [[A/B Crossfader|EN-Crossfader]].
 
 ## Compact Mode
 

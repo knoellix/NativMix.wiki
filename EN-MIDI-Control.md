@@ -73,7 +73,7 @@ Enable via **Settings → Sync fader position to MIDI controller** (default: off
 
 ## Crossfader MIDI Learn
 
-The A/B crossfader bar can learn its own MIDI CC (separate from per-channel volume Learn). Requires Edit MIDI mode; in `midi_only` this is the way to drive the bar (Targets does not assign a USB fader as control). See [[A/B Crossfader|EN-Crossfader]].
+The A/B crossfader bar can learn its own MIDI CC (separate from per-channel volume Learn) via the **Learn** button or right-click. Requires Edit MIDI mode; in `midi_only` this is the way to drive the bar (Targets does not assign a USB fader as control). See [[A/B Crossfader|EN-Crossfader]].
 
 ## Trailing CC / throttle
 

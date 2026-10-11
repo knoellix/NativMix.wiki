@@ -89,7 +89,7 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 
 ## A/B-Crossfader
 
-Horizontaler Crossfader unter den Kanal-Strips: Kanäle Seite **A** oder **B** zuweisen, Bar per USB-Poti steuern (**Targets → Use this fader as crossfader control**, nur `usb`/`hybrid`) oder per MIDI Learn auf der Bar (`hybrid`/`midi_only` + Edit-MIDI-Modus). GUI-Fader behalten den Base-Pegel; Audio nutzt `base × side_gain`. Details: [[A/B-Crossfader|DE-Crossfader]].
+Horizontaler Crossfader unter den Kanal-Strips: Kanäle Seite **A** oder **B** zuweisen (Bar-Menüs oder **Targets → Send to crossfader A/B**), Bar per USB-Poti steuern (**Targets → Use this fader as crossfader control**, nur `usb`/`hybrid`) oder per MIDI Learn auf der Bar (`hybrid`/`midi_only` + Edit-MIDI — **Learn**-Button oder Rechtsklick). Seiten-Labels zeigen Kanalnamen. GUI-Fader behalten den Base-Pegel; Audio nutzt `base × side_gain`. Details: [[A/B-Crossfader|DE-Crossfader]].
 
 ## Kompaktmodus
 

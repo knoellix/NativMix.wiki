@@ -6,7 +6,7 @@ NativMix can fade between two groups of channels (side **A** and side **B**) wit
 
 1. Open the mixer (not Compact-only for setup — the bar stays visible in Compact once enabled).
 2. Use the crossfader row under the channel strips: enable the feature from the bar / settings path that toggles the crossfader (stored in the **active profile**).
-3. Assign channels to **A** or **B** via the **A** / **B** menus on the bar (only currently visible strips appear).
+3. Assign channels to **A** or **B** via the **A** / **B** menus on the bar (only currently visible strips appear), or from a strip’s **Targets** menu (**Send to crossfader A / B** — under the USB control items when those apply).
 
 Channels with side **none** are unaffected by the crossfader.
 
@@ -25,10 +25,10 @@ Clear via **Targets → Clear crossfader control**.
 ## MIDI Learn (bar)
 
 1. Switch to **`hybrid`** or **`midi_only`** and enable **✏ Edit MIDI Channel** (same edit mode that gates Learn on strips).
-2. Right-click the crossfader bar → **Learn MIDI**, move a CC on your controller.
-3. The bar stores MIDI channel + CC in the active profile. Clear via **Clear MIDI**.
+2. Click the compact **Learn** button under the bar (or right-click the bar → **Learn MIDI**), then move a CC on your controller.
+3. The bar stores MIDI channel + CC in the active profile. Clear via right-click → **Clear MIDI**.
 
-The Learn capture does not jump the crossfader on the same CC tick.
+The Learn capture does not jump the crossfader on the same CC tick. Side labels show assigned channel names (elided when narrow).
 
 ## Behaviour notes
 
