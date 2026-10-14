@@ -24,7 +24,7 @@ Zurücksetzen: **Targets → Clear crossfader control**.
 
 ## MIDI Learn (Bar)
 
-1. **`hybrid`** oder **`midi_only`** und **✏ Edit MIDI Channel** aktivieren (gleiche Edit-Mode-Sperre wie bei Strip-Learn).
+1. **`hybrid`** oder **`midi_only`**, **Einstellungen → MIDI edit controls** an, und **✏ Edit MIDI Channel** aktivieren (gleiche Edit-Mode-Sperre wie bei Strip-Learn).
 2. Kompakten **Learn**-Button unter der Bar klicken (oder Rechtsklick → **Learn MIDI**), dann CC am Controller bewegen.
 3. Die Bar speichert MIDI-Kanal + CC im aktiven Profil. Löschen über Rechtsklick → **Clear MIDI**.
 

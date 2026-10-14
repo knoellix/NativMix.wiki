@@ -22,9 +22,13 @@ NativMix unterstützt drei Eingabe-Modi, die in den Einstellungen konfigurierbar
 
 ## Kanal-Steuerung
 
+### MIDI-Edit-Leiste (Einstellungen)
+
+Unter dem Mixer erscheinen **+ Add MIDI Channel** und **✏ Edit MIDI Channel** nur in `hybrid` / `midi_only`. Über **Einstellungen → MIDI edit controls** kannst du diese Leiste komplett ausblenden (Standard: an) — praktisch für einen aufgeräumten Mixer, wenn keine Kanäle hinzugefügt oder Learn-Zuweisungen geändert werden.
+
 ### Buttons ein-/ausblenden
 
-Klicke auf **✏ Edit MIDI Channel** in der Mixer-Toolbar, um die kanalspezifischen Buttons (Learn, Mute-CC, Delete) für alle MIDI-Kanäle gleichzeitig ein- oder auszublenden. So bleibt die Oberfläche übersichtlich, wenn keine Zuweisungen geändert werden müssen.
+Steht die Leiste sichtbar, klicke auf **✏ Edit MIDI Channel**, um die kanalspezifischen Buttons (Learn, Mute-CC, Delete) für alle MIDI-Kanäle gleichzeitig ein- oder auszublenden.
 
 ## MIDI-Learn (Lautstärke)
 

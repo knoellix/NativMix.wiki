@@ -73,6 +73,7 @@ The settings panel uses collapsible sections — click a section title to expand
 | Autostart | Toggle autostart on boot. Uses `systemd --user` (preferred, when `nativmix.service` is available) or XDG `~/.config/autostart/` as a fallback. The button shows "(systemd)" when running in systemd mode. |
 | Transparency | Toggle window translucency. |
 | Show Invert Option | Show or hide the „Invert" checkbox per channel in the main mixer. |
+| MIDI edit controls | Show or hide **+ Add MIDI Channel** and **✏ Edit MIDI Channel** under the mixer (`hybrid` / `midi_only`). Default: on. See [[MIDI Control|EN-MIDI-Control]]. |
 | VU Meter (experimental) | Not available in the current release — experimental, no release date planned. |
 | **Profile** *(collapsible)* | Load fader positions on switch (per-profile toggle); Save Profile button; Delete current profile button. |
 | **Profile Switching (MIDI)** *(collapsible)* | Assign MIDI CCs for Next profile, Previous profile, and a direct CC for the currently active profile. All learnable via Learn buttons. |
@@ -84,7 +85,7 @@ The settings panel uses collapsible sections — click a section title to expand
 - **Drag-and-drop reorder** — Drag a channel strip by the grip/separator (not the label — that renames) to match physical MIDI/Arduino order. Disabled in compact mode. Order is stored in the profile as `channel_order`.
 - **Channel Renaming** — Double-click a channel label (e.g. "CH 1") to rename it. The name is persisted and restored after a restart.
 - **Channel Count (USB/Arduino)** — The number of channels is determined automatically by the Arduino. If the Arduino sends 5 values, 5 channels appear — no manual configuration needed.
-- **MIDI Channels** — In MIDI mode, channels can be added and removed manually via **+ Add MIDI Channel**. Click **✏ Edit MIDI Channel** to reveal per-channel Learn, Mute-CC, and Delete buttons.
+- **MIDI Channels** — In MIDI mode, channels can be added and removed manually via **+ Add MIDI Channel** (visible only when **Settings → MIDI edit controls** is on). Click **✏ Edit MIDI Channel** to reveal per-channel Learn, Mute-CC, and Delete buttons.
 - **MIDI Mute-CC** — Assign a MIDI button or switch to mute-toggle any channel. Only CC value 127 triggers the toggle (button press), so faders assigned to Mute-CC are safe.
 
 ## A/B Crossfader
@@ -96,8 +97,9 @@ Horizontal crossfader under the channel strips: assign channels to side **A** or
 Click the **Compact** toggle in the main window top bar to collapse the mixer to a fader-only view:
 
 - App lists, channel toggles (Mode, V-Sink, Invert), and MIDI channel buttons are hidden.
-- The window automatically shrinks to fit the visible faders.
-- Fader spacing and channel widths are preserved.
+- The window shrinks to the minimum size for the visible faders (+ crossfader) and **locks size** (no resize); previous width/height are restored when you leave Compact.
+- Fader spacing and channel widths are preserved; equal left/right outer margins.
+- Opening Settings turns Compact off (Settings needs a freely resizable window).
 - The **Compact** and **Don't Close** toggles remain visible in the top bar at all times.
 
 ## Restart & Update Handling

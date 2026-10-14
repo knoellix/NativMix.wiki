@@ -22,9 +22,13 @@ NativMix supports three input modes configurable in settings:
 
 ## Channel Controls
 
+### MIDI edit chrome (Settings)
+
+**+ Add MIDI Channel** and **✏ Edit MIDI Channel** under the mixer appear only in `hybrid` / `midi_only`. Use **Settings → MIDI edit controls** to hide that bar entirely (default: on) — useful for a cleaner mixer when you are not adding channels or changing Learn mappings.
+
 ### Showing / Hiding Per-Channel Buttons
 
-Click **✏ Edit MIDI Channel** in the mixer toolbar to show or hide the per-channel control buttons (Learn, Mute-CC, Delete) for all MIDI channels at once. This keeps the interface clean when no mapping changes are needed.
+With the bar visible, click **✏ Edit MIDI Channel** to show or hide the per-channel control buttons (Learn, Mute-CC, Delete) for all MIDI channels at once.
 
 ## MIDI-Learn (Volume)
 

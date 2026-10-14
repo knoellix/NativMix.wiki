@@ -73,6 +73,7 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 | Autostart | Aktivieren/Deaktivieren. Nutzt `systemd --user` (bevorzugt, wenn `nativmix.service` vorhanden) oder XDG `~/.config/autostart/` als Fallback. Der Button zeigt „(systemd)" wenn der Systemd-Modus aktiv ist. |
 | Transparenz | Fenstertransparenz ein-/ausschalten. |
 | Invert-Option anzeigen | Zeigt oder verbirgt die „Invertieren"-Checkbox pro Kanal im Hauptmixer. |
+| MIDI edit controls | Zeigt oder verbirgt **+ Add MIDI Channel** und **✏ Edit MIDI Channel** unter dem Mixer (`hybrid` / `midi_only`). Standard: an. Details: [[MIDI-Steuerung|DE-MIDI-Steuerung]]. |
 | VU Meter (experimental) | Im aktuellen Release nicht enthalten — experimentell, kein geplantes Veröffentlichungsdatum. |
 | **Profile** *(ausklappbar)* | Fader-Positionen laden beim Wechsel (pro Profil); Profil speichern; Aktuelles Profil löschen. |
 | **Profile Switching (MIDI)** *(ausklappbar)* | MIDI-CCs für Nächstes Profil, Vorheriges Profil und ein direktes CC für das aktive Profil zuweisen. Alle per Learn-Button lernbar. |
@@ -84,7 +85,7 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 - **Drag-and-Drop-Reihenfolge** — Ziehe einen Kanal-Strip am Grip/Separator (nicht am Label — das benennt um), damit die GUI zur physischen MIDI-/Arduino-Reihenfolge passt. Im Kompaktmodus deaktiviert. Reihenfolge im Profil als `channel_order`.
 - **Kanal umbenennen** — Doppelklick auf das Kanallabel (z.B. „CH 1") öffnet einen Dialog zum Umbenennen. Der Name wird gespeichert und bleibt nach einem Neustart erhalten.
 - **Kanalanzahl (USB/Arduino)** — Die Anzahl der Kanäle wird automatisch vom Arduino bestimmt. Schickt der Arduino z.B. 5 Werte, erscheinen 5 Kanäle — keine manuelle Konfiguration nötig.
-- **MIDI-Kanäle** — Im MIDI-Modus können Kanäle manuell über **+ Add MIDI Channel** hinzugefügt und entfernt werden. Mit **✏ Edit MIDI Channel** werden die kanalspezifischen Learn-, Mute-CC- und Delete-Buttons eingeblendet.
+- **MIDI-Kanäle** — Im MIDI-Modus können Kanäle manuell über **+ Add MIDI Channel** hinzugefügt und entfernt werden (sichtbar nur wenn **Einstellungen → MIDI edit controls** an ist). Mit **✏ Edit MIDI Channel** werden die kanalspezifischen Learn-, Mute-CC- und Delete-Buttons eingeblendet.
 - **MIDI Mute-CC** — Weise einem MIDI-Taster oder -Schalter die Mute-Toggle-Funktion eines Kanals zu. Nur CC-Wert 127 löst den Toggle aus — Fader auf Mute-CC sind damit sicher.
 
 ## A/B-Crossfader
@@ -96,8 +97,9 @@ Horizontaler Crossfader unter den Kanal-Strips: Kanäle Seite **A** oder **B** z
 Klicke auf den **Compact**-Toggle in der Fenster-Titelleiste, um den Mixer auf eine Fader-only-Ansicht zu reduzieren:
 
 - App-Listen, Kanal-Toggles (Modus, V-Sink, Invertierung) und MIDI-Buttons werden ausgeblendet.
-- Das Fenster schrumpft automatisch auf die Höhe der sichtbaren Fader.
-- Fader-Abstände und Kanalbreiten bleiben erhalten.
+- Das Fenster schrumpft auf die Mindestgröße der sichtbaren Fader (+ Crossfader) und **sperrt die Größe** (kein Resize); die vorherige Breite/Höhe wird beim Ausschalten wiederhergestellt.
+- Fader-Abstände und Kanalbreiten bleiben erhalten; links/rechts gleicher Außenabstand.
+- Einstellungen öffnen beendet Compact (Settings brauchen ein frei skalierbares Fenster).
 - Die **Compact**- und **Don't Close**-Toggles bleiben jederzeit in der Titelleiste sichtbar.
 
 ## Neustart & Update-Handling

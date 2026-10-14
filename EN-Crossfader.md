@@ -24,7 +24,7 @@ Clear via **Targets → Clear crossfader control**.
 
 ## MIDI Learn (bar)
 
-1. Switch to **`hybrid`** or **`midi_only`** and enable **✏ Edit MIDI Channel** (same edit mode that gates Learn on strips).
+1. Switch to **`hybrid`** or **`midi_only`**, keep **Settings → MIDI edit controls** on, and enable **✏ Edit MIDI Channel** (same edit mode that gates Learn on strips).
 2. Click the compact **Learn** button under the bar (or right-click the bar → **Learn MIDI**), then move a CC on your controller.
 3. The bar stores MIDI channel + CC in the active profile. Clear via right-click → **Clear MIDI**.
 
