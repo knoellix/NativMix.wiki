@@ -4,7 +4,8 @@ NativMix has native MIDI support for controlling channel volumes via any MIDI CC
 
 ## Features
 
-- **MIDI-Learn** — Dynamically assign MIDI CC knobs/faders to any channel directly from the GUI (MIDI channel 1–16 + CC).
+- **MIDI-Learn** — Dynamically assign MIDI CC knobs/faders to any channel directly from the GUI (MIDI channel 1–16 + CC). Mute, media, and user-command buttons also accept MIDI Note On.
+- **MIDI Actions** — Global Play/Pause, Next, Previous, Stop, plus named user commands. Open from **Settings → MIDI Actions**.
 - **Virtual MIDI Port** — A built-in virtual MIDI device ("NativMix") is available for headless routing (e.g., via `pw-link`) without needing physical cables or loopbacks.
 - **Direct Integration** — Native support for ALSA and USB-MIDI controllers via `mido` / `python-rtmidi`.
 - **High Precision** — Low-latency volume control with 7-bit MIDI resolution.
@@ -44,11 +45,28 @@ With the bar visible, click **✏ Edit MIDI Channel** to show or hide the per-ch
 Assign a MIDI button or switch to mute-toggle a channel:
 
 1. Click **✏ Edit MIDI Channel** to reveal the per-channel buttons.
-2. Click **Mute** on the target channel, then press the desired button/switch on your MIDI controller (it must send CC value **127**).
+2. Click **Mute** on the target channel, then press the desired button/switch on your MIDI controller. Learn accepts CC value **127** or **Note On** with velocity greater than 0.
 3. Each press of that button will toggle the channel mute on and off.
 4. Optionally set the MIDI channel via the **▼** menu on the Mute button.
 
-> **Note:** Only CC value 127 triggers the mute toggle (standard button-press). Faders and knobs that pass through intermediate values (1–126) are ignored, so assigning a fader to Mute-CC is safe — it will only trigger when the fader is pushed to the top.
+> **Note:** CC mute triggers only at value 127. Note mute triggers on Note On (velocity > 0); Note Off and Note On with velocity 0 are ignored. Faders and knobs that pass through intermediate CC values (1–126) are ignored, so assigning a fader to Mute-CC is safe — it will only trigger when the fader is pushed to the top. Volume Learn stays CC-only.
+
+## MIDI Actions
+
+Open **Settings → MIDI Actions**. Bindings are global (not stored in the profile). Learn uses the same press rules as mute: CC **127** or Note On with velocity **> 0**. The Learn button has the same **▼** MIDI channel 1–16 menu as the strip controls. Labels show `M#/CC#` or `M#/N#`.
+
+### Media transport
+
+Four rows: **Play/Pause**, **Next**, **Previous**, **Stop**. A matched press controls the current media player (MPRIS on Linux/Flatpak, SMTC on Windows). These actions stay global — they are not per mixer channel.
+
+### User commands
+
+- Click **+** to add a command row. Edit the name in the row.
+- **Command** opens a small editor: one command line, **OK** saves, **Cancel** discards.
+- **Learn** / **Clear** work like media rows. **Clear** removes only the MIDI binding. **Delete** removes the whole command.
+- A press runs the stored shell line: Linux `/bin/sh -c`, Windows `cmd.exe /c`. In Flatpak the line runs on the host via `flatpak-spawn --host`.
+- Each command has its own **500 ms** cooldown. A second press of the same command inside that window is ignored and does not reset the timer. Other commands stay free.
+- Learn refuses a key already used by volume, mute, crossfader, profile switch, a media action, or another user command.
 
 ## Feedback (NativMix → Controller)
 

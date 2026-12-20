@@ -29,6 +29,8 @@ If a native package exists for your distro, that remains the **preferred** path.
 
 MIDI is **included** in the Flatpak bundle (`python-rtmidi`); no separate optional install step.
 
+MIDI Actions user commands run on the **host** via `flatpak-spawn --host` (manifest talk-name `org.freedesktop.Flatpak`). Media transport uses the Flatpak MPRIS permission.
+
 ---
 
 ## Appearance (important difference from native installs)

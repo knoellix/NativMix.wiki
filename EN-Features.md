@@ -74,6 +74,7 @@ The settings panel uses collapsible sections — click a section title to expand
 | Transparency | Toggle window translucency. |
 | Show Invert Option | Show or hide the „Invert" checkbox per channel in the main mixer. |
 | MIDI edit controls | Show or hide **+ Add MIDI Channel** and **✏ Edit MIDI Channel** under the mixer (`hybrid` / `midi_only`). Default: on. See [[MIDI Control|EN-MIDI-Control]]. |
+| MIDI Actions | Opens the global MIDI Actions window: media transport and named user commands. See [[MIDI Control|EN-MIDI-Control]]. |
 | VU Meter (experimental) | Not available in the current release — experimental, no release date planned. |
 | **Profile** *(collapsible)* | Load fader positions on switch (per-profile toggle); Save Profile button; Delete current profile button. |
 | **Profile Switching (MIDI)** *(collapsible)* | Assign MIDI CCs for Next profile, Previous profile, and a direct CC for the currently active profile. All learnable via Learn buttons. |
@@ -86,7 +87,8 @@ The settings panel uses collapsible sections — click a section title to expand
 - **Channel Renaming** — Double-click a channel label (e.g. "CH 1") to rename it. The name is persisted and restored after a restart.
 - **Channel Count (USB/Arduino)** — The number of channels is determined automatically by the Arduino. If the Arduino sends 5 values, 5 channels appear — no manual configuration needed.
 - **MIDI Channels** — In MIDI mode, channels can be added and removed manually via **+ Add MIDI Channel** (visible only when **Settings → MIDI edit controls** is on). Click **✏ Edit MIDI Channel** to reveal per-channel Learn, Mute-CC, and Delete buttons.
-- **MIDI Mute-CC** — Assign a MIDI button or switch to mute-toggle any channel. Only CC value 127 triggers the toggle (button press), so faders assigned to Mute-CC are safe.
+- **MIDI Mute** — Assign a MIDI button or switch to mute-toggle any channel. Learn accepts CC value 127 or Note On (velocity > 0). Faders assigned to Mute-CC stay safe because intermediate CC values are ignored.
+- **MIDI Actions** — Settings button for global Play/Pause, Next, Previous, Stop, and named shell commands. Details: [[MIDI Control|EN-MIDI-Control]].
 
 ## A/B Crossfader
 

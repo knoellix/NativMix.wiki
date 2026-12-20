@@ -4,7 +4,8 @@ NativMix hat native MIDI-Unterstützung zur Lautstärkeregelung über beliebige 
 
 ## Funktionen
 
-- **MIDI-Learn** — Weise MIDI-CC-Regler oder Fader direkt aus der GUI dynamisch jedem Kanal zu (MIDI-Kanal 1–16 + CC).
+- **MIDI-Learn** — Weise MIDI-CC-Regler oder Fader direkt aus der GUI dynamisch jedem Kanal zu (MIDI-Kanal 1–16 + CC). Mute-, Media- und User-Command-Tasten akzeptieren zusätzlich MIDI Note On.
+- **MIDI Actions** — Globales Play/Pause, Next, Previous, Stop plus benannte User-Befehle. Öffnen über **Einstellungen → MIDI Actions**.
 - **Virtual MIDI Port** — Ein integriertes virtuelles MIDI-Gerät („NativMix") steht für headless Routing (z.B. via `pw-link`) zur Verfügung — ohne physische Kabel oder Loopbacks.
 - **Direkte Integration** — Native Unterstützung für ALSA und USB-MIDI-Controller via `mido` / `python-rtmidi`.
 - **Präzise Regelung** — Latenzarme Lautstärkeregelung mit 7-Bit MIDI-Auflösung.
@@ -44,11 +45,28 @@ Steht die Leiste sichtbar, klicke auf **✏ Edit MIDI Channel**, um die kanalspe
 Weise einem MIDI-Taster oder -Schalter die Mute-Toggle-Funktion eines Kanals zu:
 
 1. Klicke auf **✏ Edit MIDI Channel**, um die Kanal-Buttons einzublenden.
-2. Klicke auf **Mute** beim gewünschten Kanal und drücke dann den gewünschten Taster/Schalter am MIDI-Controller (er muss CC-Wert **127** senden).
+2. Klicke auf **Mute** beim gewünschten Kanal und drücke dann den gewünschten Taster/Schalter am MIDI-Controller. Learn akzeptiert CC-Wert **127** oder **Note On** mit Velocity größer 0.
 3. Jeder Druck auf diesen Taster schaltet den Kanal stumm bzw. wieder laut.
 4. Optional: MIDI-Kanal manuell über das **▼**-Menü am Mute-Button wählen.
 
-> **Hinweis:** Nur CC-Wert 127 löst den Mute-Toggle aus (Standard-Tastendruck). Fader und Potis, die Zwischenwerte (1–126) senden, werden ignoriert — ein Fader auf Mute-CC ist also sicher und löst nur aus, wenn er ganz oben ist.
+> **Hinweis:** CC-Mute löst nur bei Wert 127 aus. Note-Mute löst bei Note On (Velocity > 0) aus; Note Off und Note On mit Velocity 0 werden ignoriert. Fader und Potis, die Zwischenwerte (1–126) senden, werden ignoriert — ein Fader auf Mute-CC ist also sicher und löst nur aus, wenn er ganz oben ist. Volume-Learn bleibt CC-only.
+
+## MIDI Actions
+
+Öffnen über **Einstellungen → MIDI Actions**. Die Bindings sind global (nicht im Profil). Learn nutzt dieselben Druckregeln wie Mute: CC **127** oder Note On mit Velocity **> 0**. Der Learn-Button hat dasselbe **▼**-Menü für MIDI-Kanal 1–16 wie die Strip-Controls. Labels zeigen `M#/CC#` oder `M#/N#`.
+
+### Mediensteuerung
+
+Vier Zeilen: **Play/Pause**, **Next**, **Previous**, **Stop**. Ein Treffer steuert den aktuellen Mediaplayer (MPRIS unter Linux/Flatpak, SMTC unter Windows). Die Aktionen bleiben global — nicht pro Mixerkanal.
+
+### User-Befehle
+
+- **+** legt eine Befehlszeile an. Den Namen in der Zeile bearbeiten.
+- **Command** öffnet einen kleinen Editor: eine Befehlszeile, **OK** speichert, **Abbrechen** verwirft.
+- **Learn** / **Clear** wie bei den Media-Zeilen. **Clear** entfernt nur die MIDI-Bindung. **Delete** entfernt den ganzen Befehl.
+- Ein Druck startet die gespeicherte Shell-Zeile: Linux `/bin/sh -c`, Windows `cmd.exe /c`. Im Flatpak läuft die Zeile auf dem Host über `flatpak-spawn --host`.
+- Jeder Befehl hat einen eigenen **500-ms**-Cooldown. Ein zweiter Druck desselben Befehls in diesem Fenster wird ignoriert und setzt den Timer nicht zurück. Andere Befehle bleiben frei.
+- Learn lehnt eine Taste ab, die schon von Volume, Mute, Crossfader, Profilwechsel, einer Media-Aktion oder einem anderen User-Befehl belegt ist.
 
 ## Feedback (NativMix → Controller)
 

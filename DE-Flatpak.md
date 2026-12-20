@@ -29,6 +29,8 @@ Wenn ein natives Paket verfügbar ist, bleibt das der **bevorzugte** Weg. Flatpa
 
 MIDI ist im Flatpak **fest enthalten** (`python-rtmidi`); kein separates optionales Paket nötig.
 
+MIDI-Actions-User-Befehle laufen auf dem **Host** über `flatpak-spawn --host` (Manifest-Talk-Name `org.freedesktop.Flatpak`). Die Mediensteuerung nutzt die Flatpak-MPRIS-Berechtigung.
+
 ---
 
 ## Erscheinungsbild (wichtiger Unterschied zur nativen Installation)

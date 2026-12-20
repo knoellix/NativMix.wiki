@@ -74,6 +74,7 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 | Transparenz | Fenstertransparenz ein-/ausschalten. |
 | Invert-Option anzeigen | Zeigt oder verbirgt die „Invertieren"-Checkbox pro Kanal im Hauptmixer. |
 | MIDI edit controls | Zeigt oder verbirgt **+ Add MIDI Channel** und **✏ Edit MIDI Channel** unter dem Mixer (`hybrid` / `midi_only`). Standard: an. Details: [[MIDI-Steuerung|DE-MIDI-Steuerung]]. |
+| MIDI Actions | Öffnet das globale MIDI-Actions-Fenster: Mediensteuerung und benannte User-Befehle. Details: [[MIDI-Steuerung|DE-MIDI-Steuerung]]. |
 | VU Meter (experimental) | Im aktuellen Release nicht enthalten — experimentell, kein geplantes Veröffentlichungsdatum. |
 | **Profile** *(ausklappbar)* | Fader-Positionen laden beim Wechsel (pro Profil); Profil speichern; Aktuelles Profil löschen. |
 | **Profile Switching (MIDI)** *(ausklappbar)* | MIDI-CCs für Nächstes Profil, Vorheriges Profil und ein direktes CC für das aktive Profil zuweisen. Alle per Learn-Button lernbar. |
@@ -86,7 +87,8 @@ Das Einstellungs-Panel verwendet ausklappbare Bereiche — Klick auf den Bereich
 - **Kanal umbenennen** — Doppelklick auf das Kanallabel (z.B. „CH 1") öffnet einen Dialog zum Umbenennen. Der Name wird gespeichert und bleibt nach einem Neustart erhalten.
 - **Kanalanzahl (USB/Arduino)** — Die Anzahl der Kanäle wird automatisch vom Arduino bestimmt. Schickt der Arduino z.B. 5 Werte, erscheinen 5 Kanäle — keine manuelle Konfiguration nötig.
 - **MIDI-Kanäle** — Im MIDI-Modus können Kanäle manuell über **+ Add MIDI Channel** hinzugefügt und entfernt werden (sichtbar nur wenn **Einstellungen → MIDI edit controls** an ist). Mit **✏ Edit MIDI Channel** werden die kanalspezifischen Learn-, Mute-CC- und Delete-Buttons eingeblendet.
-- **MIDI Mute-CC** — Weise einem MIDI-Taster oder -Schalter die Mute-Toggle-Funktion eines Kanals zu. Nur CC-Wert 127 löst den Toggle aus — Fader auf Mute-CC sind damit sicher.
+- **MIDI Mute** — Weise einem MIDI-Taster oder -Schalter die Mute-Toggle-Funktion eines Kanals zu. Learn akzeptiert CC-Wert 127 oder Note On (Velocity > 0). Fader auf Mute-CC bleiben sicher, weil Zwischenwerte ignoriert werden.
+- **MIDI Actions** — Einstellungsbutton für globales Play/Pause, Next, Previous, Stop und benannte Shell-Befehle. Details: [[MIDI-Steuerung|DE-MIDI-Steuerung]].
 
 ## A/B-Crossfader
 
